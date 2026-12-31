@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Kangaroo OC Reviews
 work: kangaroo
 thesis: The brief was to change everything except the words.

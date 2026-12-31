@@ -1,0 +1,136 @@
+---
+layout: none
+---
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.home[lang] -%}
+{%- assign l = site.data.labs[lang] -%}
+{%- assign d = l.dionaea -%}{%- assign k = l.clio -%}{%- assign i = l.idea -%}
+{%- assign other = t.other.lang -%}
+{%- assign mail = site.data.home.mail -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+{% include terra/head.html %}
+</head>
+<body class="case lab-page" id="top">
+<a class="skip" href="#main">{{ t.skip }}</a>
+
+<header class="bar bar--case">
+  <a class="mark" href="{{ t.home }}">JHOSNO</a>
+  <a href="{{ t.home }}">{{ l.home }}</a>
+  <a href="{{ page.alternates[other] }}" hreflang="{{ other }}" lang="{{ other }}" data-lang="{{ other }}">{{ t.other.name }}</a>
+  <a class="pill" href="mailto:{{ mail }}"><i aria-hidden="true">●</i>{{ t.open }}</a>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <h1 class="case__title case__title--short">{{ l.title }}</h1>
+    <p class="case__thesis">{{ l.thesis }}</p>
+  </div>
+
+  <!-- Lo que está creciendo -->
+  <section class="wrap" id="experiments" aria-label="{{ l.growing }}">
+    {% include terra/beds.html %}
+  </section>
+
+  <!-- Dionaea -->
+  <article class="wrap lab" id="dionaea">
+    <div class="lab__vis">
+      <div class="slab">
+        <canvas data-specimen role="img" aria-label="{{ d.alt }}"></canvas>
+        <span class="slab__hint" data-hint>{{ d.hint }}</span>
+      </div>
+      <ul class="doing__states">
+        {%- for s in t.states %}
+        <li data-state="{{ s[0] }}"{% if s[0] == "wait" %} class="is-on"{% endif %}>{{ s[1] }}</li>
+        {%- endfor %}
+      </ul>
+      <div class="lab__feed">
+        <button class="chip chip--pink" type="button" data-bite>{{ t.feed }} \#/</button>
+        <span aria-live="polite">{{ d.caught }} <b data-catches>0</b></span>
+      </div>
+    </div>
+    <div>
+      <h2 class="title">Dionaea <span>{{ d.kind }}</span></h2>
+      <div class="prose">
+        {%- for p in d.text %}
+        <p>{{ p }}</p>
+        {%- endfor %}
+        <figure class="excerpt">
+<pre><code><i>// it does not hunt until it finishes growing</i>
+if (this.age &lt; 1) return this.say('grow');
+
+<i>// it bites when the bug is inside, once per visit</i>
+if (this.armed &amp;&amp; near &lt; 0.55) this.snap();</code></pre>
+          <figcaption>specimen.js · {{ d.code }}</figcaption>
+        </figure>
+        <p>{{ d.after }}</p>
+      </div>
+      {% include terra/facts.html rows=d.facts %}
+      <p class="links lab__links"><span>{{ d.lives }}</span>{% for a in d.links %} <a href="{{ a.url }}">{{ a.text }}</a>{% endfor %}</p>
+    </div>
+  </article>
+
+  <!-- Clio Reader -->
+  <article class="wrap lab" id="clio">
+    <figure class="lab__vis">
+      <a href="{{ k.url }}"><img src="{{ '/assets/images/clio/clio-scene.webp' | relative_url }}" alt="{{ k.alt }}" width="1536" height="1152" loading="lazy" decoding="async" /></a>
+      <figcaption>{{ k.caption }}</figcaption>
+    </figure>
+    <div>
+      <h2 class="title"><a href="{{ k.url }}">Clio Reader</a> <span>{{ k.kind }}</span></h2>
+      <div class="prose">
+        {%- for p in k.text %}
+        <p>{{ p }}</p>
+        {%- endfor %}
+      </div>
+      {% include terra/facts.html rows=k.facts %}
+      <p class="links lab__links"><a href="{{ k.url }}">{{ k.go }}</a> <a href="https://github.com/jhosnodev/clio_reader" target="_blank" rel="noopener">{{ k.repo }}</a></p>
+    </div>
+  </article>
+
+  <!-- La tesis -->
+  <section class="wrap idea" id="tesis">
+    <h2 class="title">{{ i.title }} <span>{{ i.sub }}</span></h2>
+    <p class="about__title idea__phrase">{{ i.phrase }}</p>
+    <div class="halves">
+      {%- for h in i.halves %}
+      {%- assign key = h.state %}
+      <div class="half">
+        <p class="half__state">{{ t.states[key] }}</p>
+        <h3>{{ h.verb }}</h3>
+        {% include terra/facts.html rows=h.rows %}
+      </div>
+      {%- endfor %}
+    </div>
+    <p class="text idea__join">{{ i.join }}</p>
+    <div class="idea__two">
+      <div class="prose">
+        <h3>{{ i.why }}</h3>
+        <p>{{ i.why_text }}</p>
+        <ul>
+          {%- for r in i.trio %}
+          <li><b>{{ r[0] }}.</b> {{ r[1] }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="prose">
+        <h3>{{ i.stays }}</h3>
+        {% include terra/facts.html rows=i.four %}
+        <p class="idea__credit">{{ i.credit }}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="next" aria-label="{{ l.next.label }}">
+      <div><span>{{ l.next.label }}</span><a href="{{ l.next.url }}">{{ l.next.text }}</a></div>
+      <a href="mailto:{{ mail }}">{{ t.case.write }}</a>
+    </nav>
+  </div>
+</main>
+{% include terra/footer.html %}
+
+<script type="module" src="{{ '/assets/js/labs.js' | relative_url }}"></script>
+</body>
+</html>

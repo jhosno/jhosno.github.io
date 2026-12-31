@@ -1,4 +1,5 @@
 ---
+layout: work
 title: WordPress rescue
 work: rescue
 thesis: Everyone blamed the hosting. The log blamed 419 saved copies of the same page.

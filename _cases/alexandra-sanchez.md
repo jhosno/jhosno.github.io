@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Alexandra Sánchez
 work: ale
 thesis: 'The portfolio of an SEO strategist gets read twice: by a recruiter and by a crawler.'

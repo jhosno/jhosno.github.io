@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Moss Spa Yoga
 work: moss
 thesis: Una profesora de yoga que no para de recomendar lugares. Su sitio tenía que contener las dos cosas.

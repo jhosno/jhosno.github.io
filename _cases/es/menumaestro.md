@@ -1,4 +1,5 @@
 ---
+layout: work
 title: MenúMaestro
 work: menu
 thesis: Cambiar un precio no debería obligar a volver a la imprenta.

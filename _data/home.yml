@@ -146,7 +146,7 @@ es:
     text: Un lugar para explorar, romper, imaginar y hacer, solo para ver qué sale. Esto es lo que está creciendo, y qué tan avanzado va.
     all: ver todos los labs →
     beds:
-      - { pot: dionaea, name: Dionaea, url: "/labs/#dionaea", what: "Máquina de estados en ASCII. Vive en la portada, en la 404 y en el cepo de contacto.", state: en vivo, alt: Una dionea adulta que se abre y se cierra }
+      - { pot: dionaea, name: Dionaea, url: "/es/labs/#dionaea", what: "Máquina de estados en ASCII. Vive en la portada, en la 404 y en el cepo de contacto.", state: en vivo, alt: Una dionea adulta que se abre y se cierra }
       - { pot: clio, name: Clio Reader, url: /es/labs/clio/, what: "Un lector gratuito y de código abierto de EPUB, PDF, CBZ y Markdown. Tus libros y notas se quedan en tu dispositivo.", state: beta pública, alt: Una planta cuya flor es un libro abierto }
       - { pot: sprout, name: El próximo lab, what: Ya salió de la tierra., state: brotando · 2027, alt: Un brote pequeño con el capullo cerrado }
       - { pot: seed, name: Y otro más, what: Todavía bajo la grama., state: sembrado · 2027, alt: Una semilla bajo la tierra }

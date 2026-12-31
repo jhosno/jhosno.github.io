@@ -1,4 +1,5 @@
 ---
+layout: work
 title: MenúMaestro
 work: menu
 thesis: Changing one price should not mean going back to the printer.

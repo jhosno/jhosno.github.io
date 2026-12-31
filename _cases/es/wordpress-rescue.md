@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Rescate WordPress
 work: rescue
 thesis: Todos culpaban al hosting. El log culpaba a 419 copias guardadas de la misma página.

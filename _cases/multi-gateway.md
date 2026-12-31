@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Multi-gateway
 work: gateway
 part_of:
@@ -15,7 +16,7 @@ facts:
   role: Design and development
   stack: Laravel · PHP · Factory pattern
   period: '2025'
-  outcome: New providers without opening the checkout
+  outcome: A new provider in 1 to 2 days instead of 4 to 7
 shots:
   - src: /assets/images/works/multi-gateway.png
     width: 1520
@@ -58,5 +59,7 @@ Around that shape came what makes payments hard for real: refunds, the cart that
 ---
 
 Adding a provider is now a new class and one line in the factory. The checkout stays closed.
+
+{% include work/bar.html label="time to add a provider" before="4 to 7 days" after="1 to 2 days" pct="29" %}
 
 The same layer later carried the automatic charges of store subscriptions.

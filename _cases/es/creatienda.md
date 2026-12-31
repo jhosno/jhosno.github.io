@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Creatienda
 work: creatienda
 thesis: Un sistema que se cae te avisa. El que me preocupaba era el que dejaba de funcionar y no decía nada.

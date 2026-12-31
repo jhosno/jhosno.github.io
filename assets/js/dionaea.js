@@ -319,13 +319,23 @@ export class Plant {
     }
   }
 
+  /* Una palabra encima del dibujo: el bicho. */
+  word({ w, x, y }) {
+    const g = this.g;
+    g.font = '700 15px "Martian Mono", monospace';
+    const n = g.measureText(w).width;
+    g.fillStyle = GROUND;
+    g.fillRect(x - n / 2 - 3, y - 10, n + 6, 21);
+    g.fillStyle = '#ffc6e6';
+    g.fillText(w, x - n / 2, y - 7);
+  }
   clear() {
     this.M.fill(0);
   }
 }
 
 /* ---------- Macetas: plantas sueltas, una por <canvas data-pot> ---------- */
-const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(2 - 2 * x, 2) / 2);
+export const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(2 - 2 * x, 2) / 2);
 const big = (p, shut, t) =>
   p.trap({ root: 0.5, x: 1, y: 23, c: [4, 8, -6, 15], a: 1.6, s: 10.5, w: 1.9, t: 5, st: 4, ph: 0, k: 1.1 }, shut, t);
 const WINGS = ['\\#/', '-#-', '/#\\', '-#-'];
@@ -352,15 +362,6 @@ export class Pot extends Plant {
     const bug = this.kind in STATES ? this.state(t) : this[this.kind](t);
     this.raster(t, false, 0);
     if (bug) this.word(bug);
-  }
-  word({ w, x, y }) {
-    const g = this.g;
-    g.font = '700 15px "Martian Mono", monospace';
-    const n = g.measureText(w).width;
-    g.fillStyle = GROUND;
-    g.fillRect(x - n / 2 - 3, y - 10, n + 6, 21);
-    g.fillStyle = '#ffc6e6';
-    g.fillText(w, x - n / 2, y - 7);
   }
   /* Los cuatro momentos de un caso: espera, vuela, atrapa y reabre. */
   state(t) {

@@ -1,4 +1,5 @@
 ---
+layout: work
 title: If It Can’t Be France
 work: quelimmo
 thesis: 'An old real estate site with one real asset: a narrator who thinks nothing beats France.'

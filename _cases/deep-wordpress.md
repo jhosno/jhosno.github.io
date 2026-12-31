@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Deep WordPress
 work: deep
 thesis: The plugin that does almost what you need is the one that costs you the most.

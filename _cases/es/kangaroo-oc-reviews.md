@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Kangaroo OC Reviews
 work: kangaroo
 thesis: El encargo era cambiarlo todo, menos las palabras.

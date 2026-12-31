@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Two papers
 work: papers
 thesis: Same agency, same Elementor, weeks apart. They could not look like siblings.

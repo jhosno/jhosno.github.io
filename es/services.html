@@ -1,0 +1,42 @@
+---
+layout: clean
+services: true
+title: "Sitios web para negocios locales"
+seo_title: "Sitios web para negocios locales · Jhosno Hernández"
+og_title: "El rediseño ya está hecho · Jhosno Hernández"
+description: "Sitios web para negocios locales, por Jhosno Hernández: primero el rediseño, después el precio."
+og_description: "Si llegaste desde un enlace que te mandé, el rediseño ya está hecho. Quién está detrás y cómo funciona el resto."
+og_type: website
+permalink: /es/services/
+lang: es
+last_modified_at: 2026-12-31
+theme_color: "#f8faf2"
+alternates:
+  en: /services/
+  es: /es/services/
+image: /assets/images/og-terrario.png
+image_width: 1200
+image_height: 630
+image_alt: "JHOSNO, desarrollador full stack y diseñador web, sobre un jardín de dioneas en ASCII"
+breadcrumbs:
+  - name: Servicios
+    url: /es/services/
+schema_extra:
+  "@type": Service
+  "@id": "$site/es/services/#service"
+  name: "Sitios web para negocios locales"
+  serviceType: "Diseño y desarrollo web"
+  description: "Sitios web para negocios locales: primero el rediseño, después el precio. Planes Refresh, Landing y Sitio esencial, con SEO on-page, diseño pensado para el teléfono y revisión del Google Business Profile."
+  provider: { "@id": "$site/#person" }
+  areaServed: Worldwide
+  availableLanguage: [English, Spanish]
+  url: "$site/es/services/"
+  hasOfferCatalog:
+    "@type": OfferCatalog
+    name: "Planes de sitio web"
+    itemListElement:
+      - { "@type": Offer, itemOffered: { "@type": Service, name: "Refresh: nuevo diseño visual para hasta 5 páginas existentes" } }
+      - { "@type": Offer, itemOffered: { "@type": Service, name: "Landing: diseño web de una página, móvil primero" } }
+      - { "@type": Offer, itemOffered: { "@type": Service, name: "Sitio esencial: 4 páginas con SEO on-page" } }
+---
+{% include services.html %}

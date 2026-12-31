@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Acompañamiento
 work: care
 thesis: Los requerimientos cambiaban más rápido que el código. Así que el código tuvo que aprender a cambiar.

@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Amanda Escalona
 work: amanda
 thesis: No product and no photos. The only material was the way she writes.

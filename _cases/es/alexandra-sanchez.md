@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Alexandra Sánchez
 work: ale
 thesis: 'El portafolio de una estratega SEO se lee dos veces: la lee quien contrata y la lee un rastreador.'

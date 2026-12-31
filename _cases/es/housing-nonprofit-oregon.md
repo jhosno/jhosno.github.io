@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Fundación de vivienda, Oregon
 work: housing
 thesis: El mockup tenía una opinión y el constructor de páginas tenía otra. Mi trabajo fue ponerlos de acuerdo.

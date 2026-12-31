@@ -1,4 +1,5 @@
 ---
+layout: work
 title: WordPress a fondo
 work: deep
 thesis: El plugin que hace casi lo que necesitas es el que más te cuesta.

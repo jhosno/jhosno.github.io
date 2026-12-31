@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Housing nonprofit, Oregon
 work: housing
 thesis: The mockup had one opinion and the page builder had another. My job was to make them agree.

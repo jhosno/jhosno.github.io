@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Care platform
 work: care
 thesis: The requirements changed faster than the code. So the code had to get better at changing.

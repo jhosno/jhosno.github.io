@@ -14,6 +14,7 @@ La landing, el sitemap, `llms.txt` y los datos estructurados se actualizan solos
 
 ```markdown
 ---
+layout: work
 title: Moss Spa Yoga
 work: moss                 # el id de la ficha en works.yml
 thesis: Una frase. Sale grande, debajo del título.

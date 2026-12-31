@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Multipasarela
 work: gateway
 part_of:
@@ -16,7 +17,7 @@ facts:
   role: Diseño y desarrollo
   stack: Laravel · PHP · patrón Factory
   period: '2025'
-  outcome: Proveedores nuevos sin abrir el checkout
+  outcome: Un proveedor nuevo en 1 o 2 días, en vez de 4 a 7
 shots:
   - src: /assets/images/works/multi-gateway.png
     width: 1520
@@ -59,5 +60,7 @@ Alrededor de esa forma vino lo que hace difíciles los pagos de verdad: los reem
 ---
 
 Sumar un proveedor es ahora una clase nueva y una línea en el factory. El checkout no se abre.
+
+{% include work/bar.html label="tiempo para sumar un proveedor" before="de 4 a 7 días" after="de 1 a 2 días" pct="29" %}
 
 La misma capa sostuvo después los cobros automáticos de las suscripciones de las tiendas.

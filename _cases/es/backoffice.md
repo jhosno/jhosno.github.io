@@ -1,4 +1,5 @@
 ---
+layout: work
 title: BackOffice
 work: backoffice
 part_of:

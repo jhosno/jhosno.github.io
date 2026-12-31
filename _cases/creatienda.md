@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Creatienda
 work: creatienda
 thesis: A system that crashes tells you. The one that worried me was the one that stopped working and said nothing.

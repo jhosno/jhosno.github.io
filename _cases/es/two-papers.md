@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Dos diarios
 work: papers
 thesis: Misma agencia, mismo Elementor, semanas de diferencia. No podían parecer hermanos.

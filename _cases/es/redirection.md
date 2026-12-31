@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Redirection
 work: redirection
 thesis: Su tema había muerto, y nadie había elegido el que llevaba puesto.

@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Amanda Escalona
 work: amanda
 thesis: Sin producto y sin fotos. El único material era su manera de escribir.

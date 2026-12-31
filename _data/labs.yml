@@ -1,0 +1,129 @@
+# Textos de /labs/ y /es/labs/. Las macetas del principio salen de home.yml (labs.beds).
+
+en:
+  title: Labs
+  thesis: A place to explore, break, imagine and make, just to see what comes out.
+  home: ← home
+  growing: What is growing
+  dionaea:
+    kind: lab · ascii · 2026
+    alt: An ASCII Venus flytrap. Move into its mouth, or tap it, and it bites.
+    hint: get close to the big mouth
+    caught: catches this visit
+    code: excerpt
+    text:
+      - The plant all over this site is a Venus flytrap written in ASCII and redrawn frame by frame. Each lobe is a lens-shaped arc hinged on the stem, with teeth fanned toward the tip. Opening and closing is <strong>one number per trap</strong>.
+      - "It has a full state machine, and it was there before the thesis was. The thesis was read out of it, not drawn into it. Two lines decide everything:"
+    after: First it gives itself a shape, then it catches. When you come in, your cursor is a bug, <strong>\#/</strong>, and the plant waits for you instead of its own fly.
+    facts:
+      - [states, grow · wait · fly · caught · reopen]
+      - [bite, 0.09 s]
+      - [reopen, "2.4 s, after 0.7 s shut"]
+      - [ramp, ".:-=+*#%@"]
+      - [stack, "canvas and plain JavaScript"]
+    links:
+      - { text: hero, url: / }
+      - { text: "404", url: /404.html }
+      - { text: contact trap, url: "/#contacto" }
+    lives: lives in
+  clio:
+    kind: lab · 2026
+    alt: "Clio Reader: Clio, the muse of history, sitting by a pink lake at dawn, in pixel art. Behind her, a road sign forbids clouds."
+    caption: Clio, the muse of history, redrawn in pixels from an engraving by Hendrick Goltzius, around 1592.
+    url: /labs/clio/
+    text:
+      - "A free, open-source reader for EPUB, PDF, CBZ and Markdown that keeps what you read: highlights and notes stay tied to their exact passage, live on your device and export to Markdown, ready for Obsidian. No account, no cloud. It runs on Windows and Linux, with an early beta for Android; an Obsidian plugin is in the works."
+      - "<strong>The symptom.</strong> I wanted my Zettelkasten notes in my Obsidian vault while I read. I could not find a Windows reader I liked, much less one that played well with Obsidian. My notes kept ending up sealed inside each EPUB reader, and the EPUB plugins inside Obsidian never felt comfortable."
+    facts:
+      - [status, public beta]
+      - [stack, typescript · electron · react · expo]
+      - [license, mit]
+      - [started, august 2026]
+    go: see clio reader →
+    repo: github ↗
+  idea:
+    title: The thesis
+    sub: where all this comes from
+    phrase: I read what is already there before touching anything. Sometimes it is broken code someone else wrote. Sometimes it is <em>a web design that does not exist yet.</em>
+    halves:
+      - { state: grow, verb: Give shape, rows: [[material, a design that does not exist], [in the work, "Redirection, Clute, Amanda Escalona"], [in the card, brief · call · shipped]] }
+      - { state: caught, verb: Diagnose, rows: [[material, code that exists and fails], [in the work, "Creatienda, WordPress rescue"], [in the card, symptom · catch · outcome]] }
+    join: They look like two profiles. They are one skill. <strong>Refactoring</strong> is reading code someone else wrote and finding where reality drifted from intent. <strong>Designing</strong> Clute was reading someone else's copy and finding its voice. Same verb, two materials.
+    why: Why a carnivorous plant
+    why_text: "It is predatory and ornamental at once. People keep it as decoration, and it also eats. That solves in one image three things that usually contradict each other:"
+    trio:
+      - [reliable, It waits. It does not improvise. It has a cycle.]
+      - [complex, "It is a state machine, not a drawing."]
+      - [pretty, It is the reason someone keeps one at home.]
+    stays: What survives a redesign
+    four:
+      - [the verb, read before touching]
+      - [two halves, diagnose and give shape]
+      - [the visitor, is the prey]
+      - [proof, verifiable over claimed]
+    credit: The greens, the fuchsia and the ASCII are today's execution of those four. They can change. The four cannot.
+  next: { label: paid work, text: See the cases →, url: "/#trabajo" }
+
+es:
+  title: Labs
+  thesis: Un lugar para explorar, romper, imaginar y crear, solo para ver qué sale.
+  home: ← inicio
+  growing: Lo que está creciendo
+  dionaea:
+    kind: lab · ascii · 2026
+    alt: Una dionea en ASCII. Métete en su boca, o tócala, y muerde.
+    hint: acércate a la boca grande
+    caught: capturas en esta visita
+    code: extracto
+    text:
+      - La planta que ves en todo el sitio es una atrapamoscas escrita en ASCII y dibujada de nuevo en cada cuadro. Cada lóbulo es un arco de lente con bisagra en el tallo, con los dientes abiertos en abanico hacia la punta. Abrir y cerrar es <strong>un solo número por cepo</strong>.
+      - "Tiene una máquina de estados completa, y estaba ahí antes que la tesis. La tesis se leyó de ella, no se dibujó encima. Dos líneas lo deciden todo:"
+    after: Primero se da forma, después atrapa. Cuando entras, tu cursor es un bicho, <strong>\#/</strong>, y la planta te espera a ti en vez de a su propia mosca.
+    facts:
+      - [estados, crece · espera · vuela · atrapa · reabre]
+      - [mordida, "0,09 s"]
+      - [reapertura, "2,4 s, tras 0,7 s cerrada"]
+      - [rampa, ".:-=+*#%@"]
+      - [stack, canvas y JavaScript sin librerías]
+    links:
+      - { text: la portada, url: /es/ }
+      - { text: la 404, url: /404.html }
+      - { text: el cepo de contacto, url: "/es/#contacto" }
+    lives: vive en
+  clio:
+    kind: lab · 2026
+    alt: "Clio Reader: Clío, la musa de la historia, sentada junto a un lago rosa al amanecer, en pixel art. Detrás, una señal de tráfico prohíbe las nubes."
+    caption: Clío, la musa de la historia, redibujada en píxeles a partir de un grabado de Hendrick Goltzius, hacia 1592.
+    url: /es/labs/clio/
+    text:
+      - "Un lector gratuito y de código abierto de EPUB, PDF, CBZ y Markdown que guarda lo que lees: los resaltados y las notas quedan atados a su pasaje exacto, viven en tu dispositivo y se exportan a Markdown, listos para Obsidian. Sin cuenta y sin nube. Corre en Windows y Linux, con una beta temprana para Android; un plugin de Obsidian está en camino."
+      - "<strong>El síntoma.</strong> Quería tener mis notas Zettelkasten en mi bóveda de Obsidian mientras leía. No encontré un lector para Windows que me gustara, y mucho menos uno amable con Obsidian. Mis notas terminaban aisladas dentro de cada lector de EPUB, y los plugins para leer EPUB dentro de Obsidian nunca me resultaron cómodos."
+    facts:
+      - [estado, beta pública]
+      - [stack, typescript · electron · react · expo]
+      - [licencia, mit]
+      - [inicio, agosto de 2026]
+    go: ver clio reader →
+    repo: github ↗
+  idea:
+    title: La tesis
+    sub: de dónde sale todo esto
+    phrase: Leo lo que ya está antes de tocar nada. A veces es código roto que escribió otra persona. A veces es <em>un diseño web que todavía no existe.</em>
+    halves:
+      - { state: grow, verb: Dar forma, rows: [[material, un diseño que no existe], [en el trabajo, "Redirection, Clute, Amanda Escalona"], [en la ficha, encargo · criterio · entrega]] }
+      - { state: caught, verb: Diagnosticar, rows: [[material, código que existe y falla], [en el trabajo, "Creatienda, rescate WordPress"], [en la ficha, síntoma · captura · resultado]] }
+    join: Parecen dos perfiles. Son una sola habilidad. <strong>Refactorizar</strong> es leer el código que escribió otra persona y encontrar dónde la realidad se separó de la intención. <strong>Diseñar</strong> Clute fue leer los textos de alguien más y encontrar su voz. El mismo verbo, dos materiales.
+    why: Por qué una planta carnívora
+    why_text: "Es depredadora y ornamental a la vez. La gente la tiene de adorno, y además come. Eso resuelve en una sola imagen tres cosas que normalmente se contradicen:"
+    trio:
+      - [confiable, Espera. No improvisa. Tiene un ciclo.]
+      - [compleja, "Es una máquina de estados, no un dibujo."]
+      - [bonita, Es la razón por la que alguien la tiene en casa.]
+    stays: Lo que sobrevive a un rediseño
+    four:
+      - [el verbo, leer antes de tocar]
+      - [dos mitades, diagnosticar y dar forma]
+      - [el visitante, es la presa]
+      - [la prueba, verificable sobre afirmado]
+    credit: Los verdes, el fucsia y el ASCII son la ejecución actual de esas cuatro. Pueden cambiar. Las cuatro, no.
+  next: { label: trabajo pagado, text: Ver los casos →, url: "/es/#trabajo" }

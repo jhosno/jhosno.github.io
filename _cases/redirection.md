@@ -1,4 +1,5 @@
 ---
+layout: work
 title: Redirection
 work: redirection
 thesis: Its theme had died and nobody had chosen the one it was wearing.

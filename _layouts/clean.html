@@ -1,0 +1,67 @@
+---
+layout: none
+---
+{%- comment -%}
+  Versión clara y sobria del diseño: /services/ (negocios) y las páginas legales.
+  Estilos en clean.css. «lede» y «facts» del front matter arman la portada de las legales.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.home[lang] -%}
+{%- assign s = site.data.services[lang] -%}
+{%- assign other = t.other.lang -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+{% include terra/head.html css="clean" %}
+</head>
+<body>
+<a class="skip" href="#main">{{ t.skip }}</a>
+<header class="top">
+  <div class="box top__bar">
+    <a class="mark" href="{{ t.home }}">JHOSNO</a>
+    {%- if page.services %}
+    <nav class="top__nav" aria-label="{{ t.menu }}">
+      {%- for n in s.nav %}
+      <a href="#{{ n[0] }}">{{ n[1] }}</a>
+      {%- endfor %}
+    </nav>
+    <a class="top__lang" href="{{ page.alternates[other] }}" hreflang="{{ other }}" lang="{{ other }}" data-lang="{{ other }}">{{ t.other.name | capitalize }}</a>
+    <a class="btn btn--small" href="#talk">{{ s.write }}</a>
+    {%- else %}
+    <a class="top__lang" href="{{ t.home }}">Portfolio</a>
+    {%- endif %}
+  </div>
+</header>
+
+<main id="main">
+{%- if page.lede %}
+<div class="box legal">
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.lede }}</p>
+  <dl class="facts">
+    {%- for f in page.facts %}
+    <div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>
+    {%- endfor %}
+  </dl>
+  <div class="legal__text">
+{{ content }}
+  </div>
+</div>
+{%- else %}
+{{ content }}
+{%- endif %}
+</main>
+
+<footer class="box foot">
+  <span>© 2018—2026 Jhosno Hernández</span>
+  <span>{{ t.foot.line }}</span>
+  <nav aria-label="{{ t.foot.elsewhere }}">
+    <a href="{{ t.home }}">jhosno.dev</a>
+    <a href="https://www.linkedin.com/in/jhosno" rel="me">LinkedIn</a>
+    <a href="/privacy/">{{ t.foot.privacy | capitalize }}</a>
+    <a href="/terms/">{{ t.foot.terms | capitalize }}</a>
+  </nav>
+</footer>
+{% if page.services %}<script type="module" src="{{ '/assets/js/services.js' | relative_url }}"></script>
+{% endif %}</body>
+</html>

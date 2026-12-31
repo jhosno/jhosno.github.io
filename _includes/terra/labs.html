@@ -2,17 +2,8 @@
 <section class="wrap labs" id="labs">
   <div class="labs__head">
     <h2 class="title">{{ t.labs.title }} <span>{{ t.labs.sub }}</span></h2>
-    <a class="under" href="/labs/">{{ t.labs.all }}</a>
+    <a class="under" href="{{ t.home }}labs/">{{ t.labs.all }}</a>
   </div>
   <p class="text">{{ t.labs.text }}</p>
-  <div class="beds">
-    {%- for b in t.labs.beds %}
-    <article class="bed{% unless b.url %} bed--soon{% endunless %}">
-      <canvas data-pot="{{ b.pot }}" role="img" aria-label="{{ b.alt }}"></canvas>
-      <h3>{% if b.url %}<a class="under" href="{{ b.url }}">{{ b.name }}</a>{% else %}{{ b.name }}{% endif %}</h3>
-      <p>{{ b.what }}</p>
-      <p class="bed__state">{{ b.state }}</p>
-    </article>
-    {%- endfor %}
-  </div>
+  {% include terra/beds.html %}
 </section>
