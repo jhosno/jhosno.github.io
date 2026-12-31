@@ -1,0 +1,24 @@
+<!-- CONTACTO — el cepo. Cinco capturas y la planta florece. -->
+{%- assign c = t.contact -%}
+{%- assign mail = site.data.home.mail -%}
+<section class="wrap contact" id="contacto">
+  <div class="contact__head">
+    <div>
+      <a class="pill" href="mailto:{{ mail }}?subject={{ c.subject | uri_escape }}" data-mail><i aria-hidden="true">●</i>{{ t.open }}</a>
+      <h2 class="contact__title">{{ c.title }} <span>{{ c.sub }}</span></h2>
+    </div>
+    <canvas class="contact__flower" data-pot="flower" data-flowered="{{ c.flowered }}" role="img" aria-label="{{ c.flower }}"></canvas>
+  </div>
+
+  <div class="trap" data-trap>
+    <a class="trap__mail" href="mailto:{{ mail }}?subject={{ c.subject | uri_escape }}" data-mail>{{ mail }}</a>
+    <button class="trap__fly" type="button" data-fly aria-label="{{ c.fly }}">\#/</button>
+  </div>
+  <div class="trap__foot">
+    <button class="chip chip--pink" type="button" data-copy="{{ mail }}" data-done="{{ c.copied }}">{{ c.copy }}</button>
+    <span aria-live="polite">{{ c.catches }} <b data-catches>0</b> · <span data-mood='{{ c.moods | jsonify | escape }}'>{{ c.moods[0] }}</span></span>
+  </div>
+  <p class="found" data-found hidden>{{ c.found }}</p>
+
+  {% include terra/facts.html rows=c.facts %}
+</section>

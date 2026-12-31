@@ -2,13 +2,17 @@
   BreadcrumbList automático a partir de page.url (/labs/clio/ → Home › labs › clio).
   Se puede sobreescribir con page.breadcrumbs: [{name, url}]. No se emite en la home.
 {%- endcomment -%}
-{%- unless page.url == "/" or page.url == "/index.html" or page.noindex -%}
+{%- unless page.layout == "home" or page.noindex -%}
 ,{
       "@type": "BreadcrumbList",
       "@id": {{ seo_url | append: "#breadcrumb" | jsonify }},
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ seo_home | jsonify }} }
-        {%- if page.breadcrumbs -%}
+        {%- if page.collection == "cases" -%}
+          {%- assign bt = site.data.home[seo_lang] %},
+        { "@type": "ListItem", "position": 2, "name": {{ bt.works.title | jsonify }}, "item": {{ bt.home | append: "#trabajo" | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ seo_url | jsonify }} }
+        {%- elsif page.breadcrumbs -%}
           {%- for c in page.breadcrumbs %},
         { "@type": "ListItem", "position": {{ forloop.index | plus: 1 }}, "name": {{ c.name | jsonify }}, "item": {{ c.url | absolute_url | jsonify }} }
           {%- endfor -%}

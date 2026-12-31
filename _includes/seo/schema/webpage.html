@@ -1,4 +1,4 @@
-{%- assign is_home = false -%}{%- if page.url == "/" or page.url == "/index.html" -%}{%- assign is_home = true -%}{%- endif -%}
+{%- assign is_home = false -%}{%- if page.layout == "home" -%}{%- assign is_home = true -%}{%- endif -%}
 ,{
       "@type": {{ page.schema_type | default: "WebPage" | jsonify }},
       "@id": {{ seo_page_id | jsonify }},

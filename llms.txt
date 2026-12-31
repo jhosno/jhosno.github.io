@@ -17,17 +17,18 @@ sitemap: false
 
 ## Main pages
 
-- [Portfolio]({{ '/' | absolute_url }}): selected work, about and contact.
+- [Portfolio]({{ '/' | absolute_url }}): selected work, about and contact. Spanish: {{ '/es/' | absolute_url }}
 - [Services]({{ '/services/' | absolute_url }}): websites for local businesses — the redesign comes first, then the price.
 - [Labs]({{ '/labs/' | absolute_url }}): experiments — explore, break, imagine, make.
 - [Clio Reader]({{ '/labs/clio/' | absolute_url }}): free, open-source (MIT) EPUB, PDF, Markdown and CBZ reader for Windows, Linux and Android (beta); highlights, notes, search inside the book, local library, works offline, Markdown export for Obsidian. Spanish: {{ '/es/labs/clio/' | absolute_url }}
 
 ## Case studies
-{% for c in site.cases %}
-- [{{ c.title }} — {{ c.subtitle }}]({{ c.url | absolute_url }}): {{ c.description }}
-{%- endfor %}
+{% for w in site.data.works %}
+{%- assign u = "/cases/" | append: w.slug | append: "/" %}
+- [{{ w.en.title }}]({{ u | absolute_url }}): {{ w.en.desc }}
+{%- for p in w.parts %}
+{%- assign pu = "/cases/" | append: p.slug | append: "/" %}{% assign pc = site.cases | where: "url", pu | first %}
+  - [{{ p.en }}, part of {{ w.en.title }}]({{ pu | absolute_url }}): {{ pc.description }}
+{%- endfor %}{% endfor %}
 
-## Selected work
-{% for card in site.data.work %}{% if card.title != "In progress" %}
-- {{ card.title | replace: "&#8209;", "-" }} ({{ card.idx }}): {{ card.desc | strip_html }}{% for img in card.images %}{% if img.live %} — {{ img.name }}: {{ img.live }}{% endif %}{% endfor %}
-{%- endif %}{% endfor %}
+Every case study also exists in Spanish, under {{ '/es/cases/' | absolute_url }}

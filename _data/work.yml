@@ -1,5 +1,5 @@
-# Work cards — edit here to add, remove or reorder projects.
-# Each card generates a <article class="card"> in the work section.
+# Trabajos que muestra /services/ (_includes/services/design.html).
+# La landing y los casos ya no salen de aquí: edita _data/works.yml.
 
 # --- Card 0: Two papers (double) ---
 - type: double

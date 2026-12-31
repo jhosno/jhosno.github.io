@@ -1,0 +1,70 @@
+<!-- TRABAJOS — lista a la izquierda, ficha a la derecha. Sin JavaScript se ven todas las fichas. -->
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign cases = "/cases/" -%}{%- if lang == "es" -%}{%- assign cases = "/es/cases/" -%}{%- endif -%}
+<section class="wrap works" id="trabajo">
+  <h2 class="title">{{ t.works.title }} <span>{{ t.works.sub }}</span></h2>
+  <p class="text">{{ t.works.text }}</p>
+
+  <div class="filters" role="group" aria-label="{{ t.works.filter }}">
+    {%- for k in t.works.kinds %}
+    {%- if k[0] == "all" -%}{%- assign n = site.data.works.size -%}{%- else -%}
+      {%- assign n = 0 -%}{%- for w in site.data.works -%}{%- if w.kinds contains k[0] -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- endif %}
+    <button class="chip" type="button" data-kind="{{ k[0] }}" aria-pressed="{% if k[0] == 'all' %}true{% else %}false{% endif %}">{{ k[1] }} {{ n }}</button>
+    {%- endfor %}
+  </div>
+
+  <ul class="index">
+    {%- for w in site.data.works %}
+    {%- assign x = w[lang] %}
+    <li class="work{% if forloop.first %} is-open{% endif %}" id="work-{{ w.slug }}" data-kinds="{{ w.kinds | join: ' ' }}">
+      <div class="work__row">
+        <div>
+          <h3 class="work__title"><button type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="sheet-{{ w.slug }}">{{ x.title }}</button></h3>
+          <p>{{ x.what }}</p>
+        </div>
+        <p class="work__years"><span aria-hidden="true">{{ w.track }}</span>{% if lang == "es" %}{{ w.years | replace: "now", "hoy" }}{% else %}{{ w.years }}{% endif %}</p>
+      </div>
+      <div class="sheet" id="sheet-{{ w.slug }}"><div class="sheet__card">
+        {%- if x.plate %}
+        <pre class="sheet__plate" aria-hidden="true">{{ x.plate | escape }}</pre>
+        {%- endif %}
+        {%- if w.shots %}
+        <div class="sheet__shots" style="--n:{{ w.shots.size }}">
+          {%- for s in w.shots %}
+          <img src="{{ s.src | relative_url }}" alt="{% if lang == 'es' %}{{ s.alt_es }}{% else %}{{ s.alt }}{% endif %}" width="{{ s.width }}" height="{{ s.height }}" loading="lazy" decoding="async" />
+          {%- endfor %}
+        </div>
+        {%- endif %}
+        <div class="sheet__body">
+          <p class="sheet__desc">{{ x.desc }}</p>
+          <dl class="log">
+            {%- for l in x.log %}
+            <div><dt>{{ l.k }}</dt><dd>{{ l.v }}</dd></div>
+            {%- endfor %}
+          </dl>
+          {%- if w.parts %}
+          <div class="parts">
+            <p>{{ t.works.inside }}</p>
+            {%- for p in w.parts %}
+            <a href="{{ cases }}{{ p.slug }}/"><span>{{ p[lang] }} →</span><small>{% if lang == "es" %}{{ p.note_es }}{% else %}{{ p.note }}{% endif %}</small></a>
+            {%- endfor %}
+          </div>
+          {%- endif %}
+          <div class="sheet__foot">
+            <span>{{ x.tags }}</span>
+            <span class="links">
+              <a href="{{ cases }}{{ w.slug }}/" aria-label="{{ x.title }}: {{ t.works.read | remove: ' →' }}">{{ t.works.read }}</a>
+              {%- for l in w.links %}
+              <a href="{{ l.url }}" target="_blank" rel="noopener">{{ l[lang] }}</a>
+              {%- endfor %}
+            </span>
+          </div>
+        </div>
+      </div></div>
+    </li>
+    {%- endfor %}
+  </ul>
+
+  <p class="desk"><span>{{ t.works.desk }}</span><a href="#contacto">{{ t.works.room }}</a></p>
+</section>

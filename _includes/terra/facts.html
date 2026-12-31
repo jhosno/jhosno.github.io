@@ -1,0 +1,6 @@
+{%- comment -%} Lista de pares [término, valor]. Uso: {% raw %}{% include terra/facts.html rows=t.about.facts %}{% endraw %} {%- endcomment -%}
+<dl class="pairs">
+  {%- for r in include.rows %}
+  <div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>
+  {%- endfor %}
+</dl>
