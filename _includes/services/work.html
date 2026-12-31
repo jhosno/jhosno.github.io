@@ -1,0 +1,19 @@
+<!-- Primero el trabajo -->
+<section class="tint" id="work"><div class="box">
+  <h2>{{ s.work.title }}</h2>
+  <div class="cols">
+    {%- for p in s.work.text %}
+    <p>{{ p }}</p>
+    {%- endfor %}
+  </div>
+  <p class="note">{{ s.work.note }}</p>
+  <div class="shots">
+    {%- for w in site.data.services.shots %}
+    <article>
+      <img src="/assets/images/works/{{ w.slug }}-color.webp" alt="{% if lang == 'es' %}{{ w.alt_es }}{% else %}{{ w.alt }}{% endif %}" width="1200" height="750" loading="lazy" decoding="async" />
+      <h3>{{ w.name }}</h3>
+      <p><a href="{{ w.url }}" target="_blank" rel="noopener">{{ s.work.live }}</a> <a href="{{ t.home }}cases/{{ w.slug }}/">{{ s.work.case }}</a></p>
+    </article>
+    {%- endfor %}
+  </div>
+</div></section>

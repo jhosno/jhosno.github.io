@@ -1,0 +1,15 @@
+<!-- Portada -->
+<section class="box hero">
+  <div>
+    <p class="kicker">{{ s.kicker }}</p>
+    <h1>{{ s.title }}</h1>
+    <p class="lead">{{ s.lead }}</p>
+    <p class="ctas"><a class="btn" href="#talk">{{ s.cta }}</a> <a class="btn btn--line" href="#plans">{{ s.cta2 }}</a></p>
+  </div>
+  <div class="hero__plant"><canvas data-pot="dionaea" role="img" aria-label="{{ s.plant }}"></canvas></div>
+  <dl class="facts">
+    {%- for f in s.facts %}
+    <div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>
+    {%- endfor %}
+  </dl>
+</section>

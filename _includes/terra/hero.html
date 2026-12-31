@@ -1,0 +1,34 @@
+<!-- HERO — el terrario, a todo el ancho -->
+<section class="hero" id="top" data-hero>
+  <header class="bar">
+    <span class="bar__kicker">{{ t.kicker }}</span>
+    <nav class="bar__nav" aria-label="{{ t.menu }}">
+      {%- for n in t.nav %}
+      <a href="#{{ n[0] }}">{{ n[1] }}</a>
+      {%- endfor %}
+    </nav>
+    <span class="bar__side"><span class="bar__place">{{ t.place }} · </span><a href="{{ t.other.url }}" hreflang="{{ t.other.lang }}" lang="{{ t.other.lang }}" data-lang="{{ t.other.lang }}">{{ t.other.name }}</a></span>
+  </header>
+
+  <h1 class="wordmark">JHOSNO<span class="wordmark__sub">Jhosno Hernández, <span>{{ t.role }}</span></span></h1>
+  <canvas class="garden" data-garden role="img" aria-label="{{ t.garden }}"></canvas>
+
+  <p class="hero__say">{{ t.say }}</p>
+
+  <a class="hero__open" href="#contacto"><span class="pill"><i aria-hidden="true">●</i>{{ t.open }}</span><small>{{ t.open_note }}</small></a>
+
+  <div class="hero__under">
+    <p class="facts"><span>{{ t.facts_label }}</span><b>[<em data-facts='{{ t.facts | jsonify | escape }}'>{{ t.facts[0] }}</em>]</b></p>
+    <a class="more" href="#trabajo">{{ t.more }} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<div class="doing">
+  <span class="doing__label">{{ t.doing }}</span>
+  <ul class="doing__states">
+    {%- for s in t.states %}
+    <li data-state="{{ s[0] }}"{% if s[0] == "wait" %} class="is-on"{% endif %}>{{ s[1] }}</li>
+    {%- endfor %}
+  </ul>
+  <button class="chip chip--pink" type="button" data-bite>{{ t.feed }} \#/</button>
+</div>

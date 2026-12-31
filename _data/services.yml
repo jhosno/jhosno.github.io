@@ -1,121 +1,267 @@
-# Services page (/services/) — edit here to change packages, lists and FAQ.
-# Each key is the data-i18n key; the Spanish copy lives in _includes/services/i18n.html.
-# ph: true marks copy that is still a placeholder to confirm.
+# Textos y precios de /services/ y /es/services/.
+# Si cambias un precio o una función, cámbialo en los dos idiomas.
 
-packages:
-  - key: p0
-    label: "basic plan"
-    name: "Refresh"
-    price: "500–900"
-    pages: "up to 5 existing"
-    features:
-      - key: p0f1
-        text: "New visual design for up to 5 existing pages"
-      - key: p0f2
-        text: "Your current copy, corrected and improved"
-      - key: p0f3
-        text: "Mobile optimization and basic speed work"
-      - key: p0f4
-        text: "Book / call button and your Google reviews on the site"
-    excludes:
-      key: p0x
-      text: "Not included: new pages, branding, new content."
-  - key: p1
-    label: "plan 1"
-    name: "Landing"
-    price: "700–950"
-    pages: "1"
-    features:
-      - key: p1f1
-        text: "One-page web design, mobile first"
-      - key: p1f2
-        text: "SEO content for the page: title, meta, headings and copy"
-      - key: p1f3
-        text: "Book / call button and Google reviews"
-      - key: p1f4
-        text: "Google Business Profile review"
-      - key: hosting
-        text: "Hosting and SSL: first year included"
-    excludes:
-      key: p1x
-      text: "Not included: extra pages, blog, branding."
-  - key: p2
-    label: "plan 2"
-    name: "Essential site"
-    price: "1,300–1,900"
-    pages: "4"
-    features:
-      - key: p2f1
-        text: "Home, About us, Catalog or Services, Contact us"
-      - key: p2f2
-        text: "Web design and on-page SEO content on every page"
-      - key: p2f3
-        text: "Logo refresh (your existing logo, adjusted; not a new logo)"
-      - key: p2f4
-        text: "Contact form, built-in booking and Google reviews"
-      - key: p2f5
-        text: "Google Business Profile review"
-      - key: hosting
-        text: "Hosting and SSL: first year included"
-
-included:
-  - key: i1
-    html: "<strong>Built for phones first</strong>, because that is where your customers find you."
-  - key: i2
-    html: "<strong>Fast.</strong> Speeding up slow WordPress sites is a big part of my work."
-  - key: i3
-    html: "Your <strong>reviews and your call / book button</strong> where people can see them."
-  - key: i4
-    html: "Built on <strong>WordPress</strong>, so you can change text and photos yourself."
-  - key: i5
-    html: "The site, the domain and every login are <strong>yours</strong>."
-  - key: i6
-    html: "<strong>The basics Google needs</strong> to understand what you do and where."
-
-steps:
-  - key: s1
-    html: "<strong>You reply</strong> to the email or message."
-  - key: s2
-    html: "<strong>15-minute call</strong>, in English or Spanish, to confirm pages and details."
-  - key: s3
-    html: "<strong>Fixed price and date</strong>, in writing, before any work starts."
-  - key: s4
-    html: "<strong>I build.</strong> You see progress on a private link."
-  - key: s5
-    html: "<strong>Launch</strong>, plus a short video showing you how to edit it."
-
-faq:
-  - key: q1
-    q: "Why did you write to me?"
-    a:
-      - key: a1
-        text: "Because your customers already love you, your reviews say so, and your website is not keeping up. That is the only kind of business I write to."
-  - key: q2
-    q: "Is the redesign really free?"
-    a:
-      - key: a2
-        text: "Yes. It is a redesign of your homepage at a private link, with nothing to sign to see it, and it is deleted after 14 days if you are not interested. You only pay if you decide to build the whole site, at the price in the email."
-  - key: q3
-    q: "Who will I actually be working with?"
-    a:
-      - key: a3
-        text: "Me, Jhosno, from the first message to launch day. The call, the build and the handover are with the same person."
-  - key: q4
-    q: "How does paying someone in another country work?"
-    a:
-      - key: a4a
-        text: "The price is fixed in USD and written down before any work starts."
-      - key: a4b
-        text: "Payment goes through Upwork: a deposit to start, and the rest at launch."
-  - key: q5
-    q: "Do I need to change my hosting or my domain?"
-    a:
-      - key: a5a
-        text: "The site, the domain and every login stay yours."
-      - key: a5b
-        text: "I provide the domain and the hosting, so there is nothing for you to set up."
-  - key: q6
-    q: "I do not want more messages."
-    a:
-      - key: a6
-        text: "Reply \"no\" and you will not hear from me again."
+shots:
+  - slug: redirection
+    name: Redirection
+    url: https://www.redirectionsomatics.com/
+    alt: 'Redirection home page: green freeway signs over a dark view of the coast'
+    alt_es: 'Portada de Redirection: letreros verdes de autopista sobre una vista oscura de la costa'
+  - slug: moss-spa-yoga
+    name: Moss Spa Yoga
+    url: https://moss-spayoga.com/
+    alt: 'Moss Spa Yoga home page: a yoga pose at sunset under an arch, on cream'
+    alt_es: 'Portada de Moss Spa Yoga: una postura de yoga al atardecer bajo un arco, sobre crema'
+  - slug: kangaroo-oc-reviews
+    name: Kangaroo OC Reviews
+    url: https://kangarooampcovers.com/
+    alt: 'Kangaroo OC Reviews home page: orange and white poster type on black'
+    alt_es: 'Portada de Kangaroo OC Reviews: letra de afiche naranja y blanca sobre negro'
+en:
+  nav:
+    how: How it works
+    work: Work
+    plans: Plans
+    faq: Questions
+  write: Contact me
+  kicker: Websites for local businesses
+  title: The redesign is already made.
+  lead: That is, if you got here from a link I sent you. This page is who is behind it, and how the rest works.
+  cta: Talk about your site
+  cta2: See the plans
+  plant: An ASCII Venus flytrap that opens and closes
+  facts:
+    - - who
+      - Jhosno Hernández
+    - - based in
+      - Bogotá, GMT−5. US & Canada hours
+    - - languages
+      - English C2 and Spanish
+    - - reply
+      - under 24 h
+  how:
+    title: How I found your business
+    text:
+      - I look for local businesses whose <strong>customers already love them</strong>, with plenty of recent reviews, and whose website is not keeping up with that.
+      - 'The signs are usually the same: slow on a phone, a browser warning that says not secure, a booking or call button that is hard to find, a footer that still says 2017.'
+    pull: Your reviews are already doing the selling. The website should not be the reason someone calls the next place on the list.
+    check: What I check before writing to you
+    list:
+      - How it loads and reads on a phone
+      - Security (the padlock) and speed
+      - How many taps it takes to call or book
+      - Whether your best reviews show up anywhere on your own site
+  work:
+    title: The work comes first
+    text:
+      - 'Instead of a sales call, you get the work first: <strong>a redesign of your homepage</strong> made with your own name, services and reviews.'
+      - It lives at a private link that search engines do not index, and it is deleted after 14 days if you are not interested. No account, no form, nothing to sign to look at it.
+      - If you like it, the email that brought you here already has the price for the whole site and how many days it takes.
+    note: Not templates. Every one starts from zero.
+    live: live site ↗
+    case: how it was made →
+  plans_title: Plans
+  ready: Ready in 5 days to 3 weeks, depending on the plan. Fixed price, a deposit to start and the rest at launch.
+  pages: pages
+  once: USD, one-time
+  pick: Choose this plan
+  inc_title: Included no matter what
+  steps_title: How it goes
+  faq_title: Fair questions
+  talk:
+    title: You talk to me from the first message to launch day.
+    text: Pick whatever is easiest.
+    copy: Copy email
+    copied: Email copied
+    more: See the full portfolio →
+  plans:
+    - id: p0
+      name: Refresh
+      price: 500–900
+      pages: up to 5 existing
+      features:
+        - New visual design for up to 5 existing pages
+        - Your current copy, corrected and improved
+        - Mobile optimization and basic speed work
+        - Book / call button and your Google reviews on the site
+      excludes: 'Not included: new pages, branding, new content.'
+    - id: p1
+      name: Landing
+      price: 700–950
+      pages: '1'
+      features:
+        - One-page web design, mobile first
+        - 'SEO content for the page: title, meta, headings and copy'
+        - Book / call button and Google reviews
+        - Google Business Profile review
+        - 'Hosting and SSL: first year included'
+      excludes: 'Not included: extra pages, blog, branding.'
+    - id: p2
+      name: Essential site
+      price: 1,300–1,900
+      pages: '4'
+      features:
+        - Home, About us, Catalog or Services, Contact us
+        - Web design and on-page SEO content on every page
+        - Logo refresh (your existing logo, adjusted; not a new logo)
+        - Contact form, built-in booking and Google reviews
+        - Google Business Profile review
+        - 'Hosting and SSL: first year included'
+  included:
+    - <strong>Built for phones first</strong>, because that is where your customers find you.
+    - <strong>Fast.</strong> Speeding up slow WordPress sites is a big part of my work.
+    - Your <strong>reviews and your call / book button</strong> where people can see them.
+    - Built on <strong>WordPress</strong>, so you can change text and photos yourself.
+    - The site, the domain and every login are <strong>yours</strong>.
+    - <strong>The basics Google needs</strong> to understand what you do and where.
+  steps:
+    - <strong>You reply</strong> to the email or message.
+    - <strong>15-minute call</strong>, in English or Spanish, to confirm pages and details.
+    - <strong>Fixed price and date</strong>, in writing, before any work starts.
+    - <strong>I build.</strong> You see progress on a private link.
+    - <strong>Launch</strong>, plus a short video showing you how to edit it.
+  faq:
+    - q: Why did you write to me?
+      a:
+        - Because your customers already love you, your reviews say so, and your website is not keeping up. That is the only kind of business I write to.
+    - q: Is the redesign really free?
+      a:
+        - Yes. It is a redesign of your homepage at a private link, with nothing to sign to see it, and it is deleted after 14 days if you are not interested. You only pay if you decide to build the whole site, at the price in the email.
+    - q: Who will I actually be working with?
+      a:
+        - Me, Jhosno, from the first message to launch day. The call, the build and the handover are with the same person.
+    - q: How does paying someone in another country work?
+      a:
+        - The price is fixed in USD and written down before any work starts.
+        - 'Payment goes through Upwork: a deposit to start, and the rest at launch.'
+    - q: Do I need to change my hosting or my domain?
+      a:
+        - The site, the domain and every login stay yours.
+        - I provide the domain and the hosting, so there is nothing for you to set up.
+    - q: I do not want more messages.
+      a:
+        - Reply "no" and you will not hear from me again.
+es:
+  nav:
+    how: Cómo funciona
+    work: Trabajos
+    plans: Planes
+    faq: Preguntas
+  write: Escríbeme
+  kicker: Sitios web para negocios locales
+  title: El rediseño ya está hecho.
+  lead: Eso, si llegaste desde un enlace que te mandé. Esta página es quién está detrás y cómo funciona el resto.
+  cta: Hablemos de tu sitio
+  cta2: Ver los planes
+  plant: Una dionea en ASCII que se abre y se cierra
+  facts:
+    - - quién
+      - Jhosno Hernández
+    - - desde
+      - Bogotá, GMT−5. Horario de EE. UU. y Canadá
+    - - idiomas
+      - inglés C2 y español
+    - - respuesta
+      - menos de 24 h
+  how:
+    title: Cómo encontré tu negocio
+    text:
+      - Busco negocios locales a los que <strong>sus clientes ya quieren</strong>, con muchas reseñas recientes, y cuyo sitio web no está a esa altura.
+      - 'Las señales suelen ser las mismas: lento en el teléfono, un aviso del navegador que dice no seguro, un botón de reservar o llamar difícil de encontrar, un pie de página que todavía dice 2017.'
+    pull: Tus reseñas ya están vendiendo. El sitio no debería ser la razón por la que alguien llama al siguiente de la lista.
+    check: Lo que reviso antes de escribirte
+    list:
+      - Cómo carga y se lee en un teléfono
+      - Seguridad (el candado) y velocidad
+      - Cuántos toques hacen falta para llamar o reservar
+      - Si tus mejores reseñas aparecen en algún lugar de tu propio sitio
+  work:
+    title: Primero el trabajo
+    text:
+      - 'En lugar de una llamada de ventas, recibes primero el trabajo: <strong>un rediseño de tu página de inicio</strong> hecho con tu nombre, tus servicios y tus reseñas.'
+      - Vive en un enlace privado que los buscadores no indexan, y se borra a los 14 días si no te interesa. Sin cuenta, sin formulario, nada que firmar para verlo.
+      - Si te gusta, el correo que te trajo hasta aquí ya tiene el precio del sitio completo y cuántos días toma.
+    note: No son plantillas. Cada uno empieza de cero.
+    live: sitio en vivo ↗
+    case: cómo se hizo →
+  plans_title: Planes
+  ready: Listo en 5 días a 3 semanas, según el plan. Precio fijo, un anticipo para empezar y el resto al lanzar.
+  pages: páginas
+  once: USD, pago único
+  pick: Elegir este plan
+  inc_title: Incluido siempre
+  steps_title: Cómo sigue
+  faq_title: Preguntas justas
+  talk:
+    title: Hablas conmigo desde el primer mensaje hasta el día del lanzamiento.
+    text: Elige lo que te quede más fácil.
+    copy: Copiar correo
+    copied: Correo copiado
+    more: Ver el portafolio completo →
+  plans:
+    - id: p0
+      name: Refresh
+      price: 500–900
+      pages: hasta 5 existentes
+      features:
+        - Nuevo diseño visual para hasta 5 páginas existentes
+        - Corrección y mejora de los textos actuales
+        - Optimización móvil y velocidad básica
+        - Botón de reserva/llamada y reseñas de Google en el sitio
+      excludes: 'No incluye: páginas nuevas, branding, contenido nuevo.'
+    - id: p1
+      name: Landing
+      price: 700–950
+      pages: '1'
+      features:
+        - Diseño web de 1 página, móvil primero
+        - 'Contenido SEO para la página: title, meta, encabezados y textos'
+        - Botón de reserva/llamada y reseñas de Google
+        - Revisión del Google Business Profile
+        - 'Hosting y SSL: primer año incluido'
+      excludes: 'No incluye: páginas adicionales, blog, branding.'
+    - id: p2
+      name: Sitio esencial
+      price: 1,300–1,900
+      pages: '4'
+      features:
+        - Home, About us, Catálogo o Servicios, Contact us
+        - Diseño web y contenido SEO on-page en todas las páginas
+        - Refresh de logo (ajuste del logo existente, no logo nuevo)
+        - Formulario de contacto, reservas integradas y reseñas de Google
+        - Revisión del Google Business Profile
+        - 'Hosting y SSL: primer año incluido'
+  included:
+    - <strong>Pensado primero para el teléfono</strong>, porque ahí te encuentran tus clientes.
+    - <strong>Rápido.</strong> Acelerar sitios WordPress lentos es buena parte de mi trabajo.
+    - Tus <strong>reseñas y tu botón de llamar o reservar</strong> donde la gente los vea.
+    - Hecho en <strong>WordPress</strong>, para que cambies textos y fotos tú mismo.
+    - El sitio, el dominio y todos los accesos son <strong>tuyos</strong>.
+    - <strong>Lo básico que Google necesita</strong> para entender qué haces y dónde.
+  steps:
+    - <strong>Respondes</strong> al correo o mensaje.
+    - <strong>Llamada de 15 minutos</strong>, en inglés o español, para confirmar páginas y detalles.
+    - <strong>Precio y fecha fijos</strong>, por escrito, antes de empezar.
+    - <strong>Construyo.</strong> Ves el avance en un enlace privado.
+    - <strong>Lanzamiento</strong>, más un video corto que te muestra cómo editarlo.
+  faq:
+    - q: ¿Por qué me escribiste?
+      a:
+        - Porque tus clientes ya te quieren, tus reseñas lo dicen, y tu sitio no está a esa altura. Es el único tipo de negocio al que le escribo.
+    - q: ¿El rediseño es gratis de verdad?
+      a:
+        - Sí. Es un rediseño de tu página de inicio en un enlace privado, sin nada que firmar para verlo, y se borra a los 14 días si no te interesa. Solo pagas si decides hacer el sitio completo, al precio del correo.
+    - q: ¿Con quién voy a trabajar en realidad?
+      a:
+        - Conmigo, Jhosno, desde el primer mensaje hasta el lanzamiento. La llamada, la construcción y la entrega son con la misma persona.
+    - q: ¿Cómo funciona pagarle a alguien en otro país?
+      a:
+        - El precio es fijo, en USD, y queda por escrito antes de empezar.
+        - 'El pago se hace por Upwork: un anticipo para empezar y el resto al lanzar.'
+    - q: ¿Tengo que cambiar mi hosting o mi dominio?
+      a:
+        - El sitio, el dominio y todos los accesos siguen siendo tuyos.
+        - Yo proveo el dominio y el hosting, así que no tienes que configurar nada.
+    - q: No quiero más mensajes.
+      a:
+        - Responde "no" y no vuelves a saber de mí.

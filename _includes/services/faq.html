@@ -1,0 +1,9 @@
+<!-- Preguntas -->
+<section class="tint" id="faq"><div class="box faq">
+  <h2>{{ s.faq_title }}</h2>
+  <div>
+    {%- for f in s.faq %}
+    <details><summary>{{ f.q }}</summary>{% for a in f.a %}<p>{{ a }}</p>{% endfor %}</details>
+    {%- endfor %}
+  </div>
+</div></section>

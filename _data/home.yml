@@ -1,0 +1,196 @@
+# Textos de la landing y de las páginas de caso, en los dos idiomas.
+# Los proyectos están en works.yml; aquí va todo lo demás.
+
+mail: jhosno.dev@gmail.com
+
+en:
+  home: /
+  other: { lang: es, name: español, url: /es/ }
+  skip: Skip to content
+  menu: Main
+  nav: { quien: about, trabajo: works, labs: labs, contacto: contact me }
+  kicker: wordpress · laravel · web design
+  place: bogotá · gmt−5
+  role: full-stack developer and web designer
+  garden: A garden of flat Venus flytraps drawn in ASCII. They sway, and the big one bites the bug that comes close.
+  say: I read what is already there before touching anything. Sometimes it is broken code someone else wrote. Sometimes it is <em>a web design that does not exist yet.</em>
+  open: open to work
+  open_note: white-label · remote · reply under 24 h
+  facts_label: "function() randomfacts array:"
+  facts: [retro RPG, reads stack traces, tattoos, puzzle solver, elgibitiquaplus, tamagotchi fan, glitch]
+  more: see more
+  doing: what the plant is doing
+  states: { grow: grow, wait: wait, fly: fly, caught: caught, reopen: reopen }
+  feed: feed it
+  about:
+    title: I start by reading code someone else wrote, or an idea that has no shape yet. Only then I decide <em>what it should be.</em>
+    text: I am Jhosno Hernández, a full-stack developer and web designer in Bogotá, Colombia. Since 2018 I have built and repaired WordPress sites and worked on Laravel products. I work remotely and white-label for agencies, studios and product teams, in Spanish and English.
+    facts:
+      - [wordpress, themes · plugins · WooCommerce]
+      - [design, web design · UI]
+      - [stack, Laravel · PHP · MySQL]
+      - [focus, multi-tenancy · payments · legacy]
+      - [method, read · diagnose · refactor]
+      - [languages, Spanish · English C2]
+      - [since, "2018"]
+      - [status, open to work]
+  works:
+    title: Work
+    sub: WordPress, web design and Laravel products, 2018 — 2026
+    text: Each one starts with what I found and ends with what changed.
+    filter: Filter the work
+    kinds: { all: all, wordpress: wordpress, web-design: web design, product: product }
+    inside: inside it
+    read: read the case →
+    desk: "On the desk now: two WordPress sites from scratch, each with its own design."
+    room: there is room for yours →
+  labs:
+    title: Labs
+    sub: ASCII experiments, open-source tools and a mini game
+    text: A place to explore, break, imagine and make, just to see what comes out. This is what is growing, and how far along it is.
+    all: see all labs →
+    beds:
+      - { pot: dionaea, name: Dionaea, url: "/labs/#dionaea", what: "State machine in ASCII. It lives in the hero, the 404 and the contact trap.", state: live, alt: A grown Venus flytrap that opens and closes }
+      - { pot: clio, name: Clio Reader, url: /labs/clio/, what: "A free, open-source reader for EPUB, PDF, CBZ and Markdown. Your books and notes stay on your device.", state: public beta, alt: A plant whose flower is an open book }
+      - { pot: game, name: Mini game, what: "A small retro game, made with GB Studio.", state: next lab · sprouting · 2027, alt: "A plant whose flower is a handheld console; on its screen, a bug jumps" }
+      - { pot: seed, name: And another, what: Still under the grass., state: planted · 2027, alt: A seed under the ground }
+  contact:
+    title: The cursor was never an arrow. It is the problem you brought in.
+    sub: Contact Jhosno for WordPress, Laravel and web design work
+    flower: A small closed bud, growing each time the trap catches something
+    flowered: The plant has flowered
+    fly: Feed the bug to the trap
+    copy: copy email
+    copied: email copied
+    subject: I have a system that already exists
+    catches: catches
+    moods: ["it eats \\#/", still hungry, something moved up there, it is getting taller, one more, bloom]
+    found: "You found it: a fed Dionaea flowers. The subject line of that email now says “bloom”, so I will know you looked around before touching anything."
+    facts:
+      - [i work with, "agencies, studios and product teams"]
+      - [terms, white-label · remote · unnamed when you need it]
+      - [hours, bogotá gmt−5 · overlaps the US workday]
+      - [i ship, "web design, visual system, the site running"]
+      - [languages, native Spanish · English C2 (EFSET 73)]
+      - [to start, "send the stack trace, or two adjectives"]
+  foot:
+    line: human ideas and organic
+    elsewhere: Elsewhere
+    services: services
+    privacy: privacy
+    terms: terms
+    up: back to top ↑
+  case:
+    all: ← all work
+    part: part of
+    facts: { what: what it is, role: my role, stack: stack, period: period, outcome: outcome }
+    states:
+      - { id: wait, title: What was already there, alt: "An open flytrap, waiting" }
+      - { id: fly, title: The problem, alt: A bug flying around the open trap }
+      - { id: caught, title: What I did, alt: "The trap, closed on the bug" }
+      - { id: reopen, title: What changed, alt: The trap opening again }
+    parts: Two parts with a case of their own
+    old: Before
+    dig: dig it up on archive.org ↗
+    buried: the old one is still underground
+    soon: screenshot on its way
+    old_alt: The previous version of
+    bar: { before: before, after: after }
+    next: next case
+    write: send me the stack trace, or two adjectives
+
+es:
+  home: /es/
+  other: { lang: en, name: english, url: / }
+  skip: Saltar al contenido
+  menu: Principal
+  nav: { quien: quién, trabajo: trabajos, labs: labs, contacto: contacto }
+  kicker: wordpress · laravel · diseño web
+  place: bogotá · gmt−5
+  role: desarrollador full stack y diseñador web
+  garden: Un jardín de dioneas planas dibujadas en ASCII. Se mecen, y la grande muerde al bicho que se acerca.
+  say: Leo lo que ya está antes de tocar nada. A veces es código roto que escribió otra persona. A veces es <em>un diseño web que todavía no existe.</em>
+  open: abierto a trabajar
+  open_note: white-label · remoto · respondo en menos de 24 h
+  facts_label: "function() randomfacts array:"
+  facts: [retro RPG, lee stack traces, tatuajes, resuelve puzzles, elgibitiquaplus, fan del tamagotchi, glitch]
+  more: ver más
+  doing: qué está haciendo la planta
+  states: { grow: crece, wait: espera, fly: vuela, caught: atrapa, reopen: reabre }
+  feed: dale de comer
+  about:
+    title: Empiezo leyendo código que escribió alguien más, o una idea que todavía no tiene forma. Solo entonces decido <em>qué debería ser.</em>
+    text: Soy Jhosno Hernández, desarrollador full stack y diseñador web en Bogotá, Colombia. Desde 2018 construyo y reparo sitios en WordPress y trabajo en productos con Laravel. Trabajo en remoto y en modalidad white-label para agencias, estudios y equipos de producto, en español y en inglés.
+    facts:
+      - [wordpress, temas · plugins · WooCommerce]
+      - [diseño, diseño web · UI]
+      - [stack, Laravel · PHP · MySQL]
+      - [especialidad, multi-tenancy · pagos · legacy]
+      - [método, leer · diagnosticar · refactorizar]
+      - [idiomas, español · inglés C2]
+      - [desde, "2018"]
+      - [estado, abierto a trabajar]
+  works:
+    title: Trabajos
+    sub: WordPress, diseño web y productos en Laravel, 2018 — 2026
+    text: Cada uno empieza con lo que encontré y termina con lo que cambió.
+    filter: Filtrar los trabajos
+    kinds: { all: todos, wordpress: wordpress, web-design: diseño web, product: producto }
+    inside: adentro
+    read: leer el caso →
+    desk: "Ahora mismo sobre la mesa: dos sitios en WordPress desde cero, cada uno con su propio diseño."
+    room: hay lugar para el tuyo →
+  labs:
+    title: Labs
+    sub: Experimentos en ASCII, herramientas de código abierto y un mini juego
+    text: Un lugar para explorar, romper, imaginar y hacer, solo para ver qué sale. Esto es lo que está creciendo, y qué tan avanzado va.
+    all: ver todos los labs →
+    beds:
+      - { pot: dionaea, name: Dionaea, url: "/es/labs/#dionaea", what: "Máquina de estados en ASCII. Vive en la portada, en la 404 y en el cepo de contacto.", state: en vivo, alt: Una dionea adulta que se abre y se cierra }
+      - { pot: clio, name: Clio Reader, url: /es/labs/clio/, what: "Un lector gratuito y de código abierto de EPUB, PDF, CBZ y Markdown. Tus libros y notas se quedan en tu dispositivo.", state: beta pública, alt: Una planta cuya flor es un libro abierto }
+      - { pot: game, name: Mini juego, what: "Un juego retro pequeño, hecho con GB Studio.", state: próximo lab · brotando · 2027, alt: "Una planta cuya flor es una consola de mano; en la pantalla salta un bicho" }
+      - { pot: seed, name: Y otro más, what: Todavía bajo la grama., state: sembrado · 2027, alt: Una semilla bajo la tierra }
+  contact:
+    title: El cursor nunca fue una flecha. Es el problema que trajiste.
+    sub: Escríbele a Jhosno para trabajos de WordPress, Laravel y diseño web
+    flower: Un capullo cerrado que crece cada vez que el cepo atrapa algo
+    flowered: La planta floreció
+    fly: Dale el bicho al cepo
+    copy: copiar correo
+    copied: correo copiado
+    subject: Tengo un sistema que ya existe
+    catches: capturas
+    moods: ["come \\#/", todavía tiene hambre, algo se movió allá arriba, está creciendo, una más, floreció]
+    found: "Lo encontraste: una dionea bien alimentada florece. El asunto de ese correo ahora dice «bloom», así sabré que miraste con calma antes de tocar nada."
+    facts:
+      - [trabajo con, "agencias, estudios y equipos de producto"]
+      - [modalidad, white-label · remoto · anónimo si hace falta]
+      - [horario, bogotá gmt−5 · coincide con la jornada de EE. UU.]
+      - [entrego, "diseño web, sistema visual y el sitio funcionando"]
+      - [idiomas, español nativo · inglés C2 (EFSET 73)]
+      - [para empezar, "manda el stack trace, o dos adjetivos"]
+  foot:
+    line: ideas humanas y orgánicas
+    elsewhere: Otros enlaces
+    services: servicios
+    privacy: privacidad
+    terms: términos
+    up: volver arriba ↑
+  case:
+    all: ← trabajos
+    part: parte de
+    facts: { what: qué es, role: mi rol, stack: stack, period: periodo, outcome: resultado }
+    states:
+      - { id: wait, title: Lo que ya estaba, alt: "Una dionea abierta, esperando" }
+      - { id: fly, title: El problema, alt: Un bicho volando alrededor del cepo abierto }
+      - { id: caught, title: Lo que hice, alt: "El cepo, cerrado sobre el bicho" }
+      - { id: reopen, title: Lo que cambió, alt: El cepo abriéndose otra vez }
+    parts: Dos partes con su propio caso
+    old: Antes
+    dig: desentiérrala en archive.org ↗
+    buried: la versión vieja sigue bajo tierra
+    soon: la captura viene en camino
+    old_alt: La versión anterior de
+    bar: { before: antes, after: ahora }
+    next: siguiente caso
+    write: mándame el stack trace, o dos adjetivos

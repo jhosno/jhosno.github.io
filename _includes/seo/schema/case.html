@@ -1,0 +1,14 @@
+{%- comment -%} Article de una página de caso; sale del front matter de _cases/. {%- endcomment -%}
+,{
+      "@type": "Article",
+      "@id": {{ seo_url | append: "#article" | jsonify }},
+      "headline": {{ page.title | append: ": " | append: page.thesis | truncate: 110 | jsonify }},
+      "description": {{ seo_desc | jsonify }},
+      "inLanguage": {{ seo_lang | jsonify }},
+      "keywords": {{ page.facts.stack | replace: " · ", ", " | jsonify }},
+      "image": {% if page.shots %}{{ page.shots[0].src | absolute_url | jsonify }}{% else %}{{ seo_image | jsonify }}{% endif %},
+      "dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},
+      "author": { "@id": {{ seo_person_id | jsonify }} },
+      "publisher": { "@id": {{ seo_person_id | jsonify }} },
+      "mainEntityOfPage": { "@id": {{ seo_page_id | jsonify }} }
+    }

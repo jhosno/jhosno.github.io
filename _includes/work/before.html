@@ -1,0 +1,36 @@
+{%- comment -%}
+  Versión anterior del sitio. Sale de «before» en el front matter del caso:
+    before: { site, date, url, image }
+  Mientras no haya «image» se muestra este marcador; al ponerla, se muestra la captura.
+{%- endcomment -%}
+<figure class="old">
+  {%- if page.before.image %}
+  <img src="{{ page.before.image | relative_url }}" alt="{{ c.old_alt }} {{ page.before.site }}" width="1520" height="950" loading="lazy" decoding="async" />
+  {%- else %}
+  <div class="dig" role="img" aria-label="{{ c.buried }}: {{ c.soon }}">
+<pre aria-hidden="true">+----------------------------------------------------------+
+|<span class="dig__site">  o o o   {{ page.before.site }}</span>|
++----------------------------------------------------------+
+|                                                          |
+|                                                          |
+|                                                          |
+|                                                          |
+|<span class="dig__say">{{ c.buried }}</span>|
+|                                                          |
+|<span class="dig__say dig__say--dim">{{ c.soon }}</span>|
+|                                                          |
+|                                                          |
+|                                                          |
+|/||| ||'|   '///    /|  ' '/  \   |'\'|   \  | |\   ' '|/ |
+<b class="hi">|--====-==:-=:=:=--=----==-::=-=::-==========-=-=-=:===-=:=|</b>
+<b class="lo">|. -   =   :     -: : -  -    .  = :  -     . =      :    -|</b>
+<b class="lo">|=  ..= =   :  .   -.     <em> .---. </em> =   .       :-:          |</b>
+<b class="lo">|          :    -  -. :   <em>(  o  )</em>  -   . -  .           : :|</b>
+<b class="lo">| .:     .   -        :   <em> '---' </em>    .  .- =      =-       |</b>
+<b class="lo">|=-   - :   .      .=  :      .    :   :    = -      -   . |</b>
+<b class="lo">|       .          ==    :           :             - =     |</b>
+<b class="lo">+----------------------------------------------------------+</b></pre>
+  </div>
+  {%- endif %}
+  <figcaption>{{ c.old }}, {{ page.before.date }}. <a class="under" href="{{ page.before.url }}" target="_blank" rel="noopener">{{ c.dig }}</a></figcaption>
+</figure>

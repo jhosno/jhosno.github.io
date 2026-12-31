@@ -1,0 +1,117 @@
+---
+layout: none
+---
+{%- comment -%}
+  Página de caso. El texto viene de _cases/<slug>.md: cuatro partes separadas por «---»
+  (wait, fly, caught, reopen). Guía completa en docs/case-template.md.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.home[lang] -%}
+{%- assign c = t.case -%}
+{%- assign other = t.other.lang -%}
+{%- assign root = "/cases/" -%}{%- if lang == "es" -%}{%- assign root = "/es/cases/" -%}{%- endif -%}
+{%- assign mail = site.data.home.mail -%}
+
+{%- comment -%} Orden de los casos: el de works.yml, con las partes detrás de su proyecto. {%- endcomment -%}
+{%- assign order = "" -%}{%- assign own = nil -%}
+{%- for w in site.data.works -%}
+  {%- assign order = order | append: w.slug | append: "," -%}
+  {%- for p in w.parts -%}{%- assign order = order | append: p.slug | append: "," -%}{%- endfor -%}
+  {%- if w.id == page.work -%}{%- assign own = w -%}{%- endif -%}
+{%- endfor -%}
+{%- assign order = order | split: "," -%}
+{%- assign next = order[0] -%}{%- assign found = false -%}
+{%- for s in order -%}
+  {%- if found -%}{%- assign next = s -%}{%- break -%}{%- endif -%}
+  {%- assign u = root | append: s | append: "/" -%}
+  {%- if u == page.url -%}{%- assign found = true -%}{%- endif -%}
+{%- endfor -%}
+{%- assign next_url = root | append: next | append: "/" -%}
+{%- assign next_case = site.cases | where: "url", next_url | first -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+{% include terra/head.html %}
+</head>
+<body class="case">
+<a class="skip" href="#case">{{ t.skip }}</a>
+
+<header class="bar bar--case">
+  <a class="mark" href="{{ t.home }}">JHOSNO</a>
+  <a href="{{ t.home }}#trabajo">{{ c.all }}</a>
+  <a href="{{ page.alternates[other] }}" hreflang="{{ t.other.lang }}" lang="{{ t.other.lang }}" data-lang="{{ t.other.lang }}">{{ t.other.name }}</a>
+  <a class="pill" href="mailto:{{ mail }}"><i aria-hidden="true">●</i>{{ t.open }}</a>
+</header>
+
+<main class="wrap" id="case">
+  {%- if page.part_of %}
+  <p class="case__part">{{ c.part }} <a class="under" href="{{ root }}{{ page.part_of.slug }}/">{{ page.part_of.title }}</a></p>
+  {%- endif %}
+  {%- assign words = page.title | split: " " %}
+  <h1 class="case__title{% if page.title.size > 13 and words.size == 1 %} case__title--word{% elsif page.title.size < 15 %} case__title--short{% endif %}">{{ page.title }}</h1>
+  <p class="case__thesis">{{ page.thesis }}</p>
+
+  <dl class="case__facts">
+    {%- for f in c.facts %}
+    {%- assign key = f[0] %}
+    <div><dt>{{ f[1] }}</dt><dd>{{ page.facts[key] }}</dd></div>
+    {%- endfor %}
+  </dl>
+
+  {%- if page.links %}
+  <p class="links case__links">
+    {%- for l in page.links %}
+    <a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.text }}</a>
+    {%- endfor %}
+  </p>
+  {%- endif %}
+
+  {%- if page.shots %}
+  <div class="case__shots" style="--n:{{ page.shots.size }}">
+    {%- for s in page.shots %}
+    <figure>
+      <img src="{{ s.src | relative_url }}" alt="{{ s.alt }}" width="{{ s.width }}" height="{{ s.height }}" decoding="async" />
+      <figcaption>{{ s.caption }}</figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
+  {%- assign body = content | split: "<hr />" -%}
+  {%- for s in c.states %}
+  {%- assign key = s.id %}
+  <section class="state">
+    <canvas class="state__plant" data-pot="{{ s.id }}" role="img" aria-label="{{ s.alt }}"></canvas>
+    <div class="state__body">
+      <h2>{{ s.title }} <span>{{ t.states[key] }}</span></h2>
+      <div class="prose">
+        {{ body[forloop.index0] }}
+        {%- if s.id == "wait" and page.before %}{% include work/before.html %}{% endif -%}
+        {%- if s.id == "caught" and own.parts and page.part_of == nil %}
+        <h3>{{ c.parts }}</h3>
+        {%- for p in own.parts %}
+        {%- assign pu = root | append: p.slug | append: "/" -%}
+        {%- assign pc = site.cases | where: "url", pu | first %}
+        <a class="part" href="{{ pu }}"><b>{{ p[lang] }} →</b><span>{{ pc.thesis }}</span></a>
+        {%- endfor %}
+        {%- endif %}
+      </div>
+    </div>
+  </section>
+  {%- endfor %}
+
+  <nav class="next" aria-label="{{ c.next }}">
+    <div><span>{{ c.next }}</span><a href="{{ next_url }}">{{ next_case.title }} →</a></div>
+    <a href="mailto:{{ mail }}">{{ c.write }}</a>
+  </nav>
+</main>
+
+<footer class="wrap foot">
+  <span>© 2018—2026 Jhosno Hernández</span>
+  <span>{{ t.foot.line }}</span>
+  <a href="{{ t.home }}#trabajo">{{ c.all | remove: "← " }}</a>
+</footer>
+
+<script type="module" src="{{ '/assets/js/case-plants.js' | relative_url }}"></script>
+</body>
+</html>

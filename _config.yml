@@ -21,6 +21,21 @@ collections:
     output: true
     permalink: /cases/:name/
 
+# Diseño «terrario»: la landing y los casos comparten imagen social y color
+defaults:
+  - scope: { path: "", type: cases }
+    values:
+      layout: work
+      lang: en
+      og_type: article
+      theme_color: "#090c08"
+      image: /assets/images/og-terrario.png
+      image_width: 1200
+      image_height: 630
+      image_alt: "JHOSNO, full-stack developer and web designer, over a garden of ASCII Venus flytraps"
+      schema_include: seo/schema/case.html
+      last_modified_at: 2026-12-31
+
 exclude:
   - node_modules
   - package.json

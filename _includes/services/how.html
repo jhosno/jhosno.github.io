@@ -1,0 +1,18 @@
+<!-- Cómo encontré tu negocio -->
+<section class="box how" id="how">
+  <div>
+    <h2>{{ s.how.title }}</h2>
+    {%- for p in s.how.text %}
+    <p>{{ p }}</p>
+    {%- endfor %}
+    <p class="pull">{{ s.how.pull }}</p>
+  </div>
+  <div class="card">
+    <h3>{{ s.how.check }}</h3>
+    <ul class="ticks">
+      {%- for i in s.how.list %}
+      <li>{{ i }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

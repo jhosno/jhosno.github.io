@@ -1,0 +1,37 @@
+<!-- Dionaea -->
+<article class="wrap lab" id="dionaea">
+  <div class="lab__vis">
+    <div class="slab">
+      <canvas data-specimen role="img" aria-label="{{ d.alt }}"></canvas>
+      <span class="slab__hint" data-hint>{{ d.hint }}</span>
+    </div>
+    <ul class="doing__states">
+      {%- for s in t.states %}
+      <li data-state="{{ s[0] }}"{% if s[0] == "wait" %} class="is-on"{% endif %}>{{ s[1] }}</li>
+      {%- endfor %}
+    </ul>
+    <div class="lab__feed">
+      <button class="chip chip--pink" type="button" data-bite>{{ t.feed }} \#/</button>
+      <span aria-live="polite">{{ d.caught }} <b data-catches>0</b></span>
+    </div>
+  </div>
+  <div>
+    <h2 class="title">Dionaea <span>{{ d.kind }}</span></h2>
+    <div class="prose">
+      {%- for p in d.text %}
+      <p>{{ p }}</p>
+      {%- endfor %}
+      <figure class="excerpt">
+<pre><code><i>// it does not hunt until it finishes growing</i>
+if (this.age &lt; 1) return this.say('grow');
+
+<i>// it bites when the bug is inside, once per visit</i>
+if (this.armed &amp;&amp; near &lt; 0.55) this.snap();</code></pre>
+        <figcaption>specimen.js · {{ d.code }}</figcaption>
+      </figure>
+      <p>{{ d.after }}</p>
+    </div>
+    {% include terra/facts.html rows=d.facts %}
+    <p class="links lab__links"><span>{{ d.lives }}</span>{% for a in d.links %} <a href="{{ a.url }}">{{ a.text }}</a>{% endfor %}</p>
+  </div>
+</article>

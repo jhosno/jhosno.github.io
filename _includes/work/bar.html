@@ -1,0 +1,3 @@
+{%- comment -%} Barra antes/después. Uso: {% raw %}{% include work/bar.html label="…" before="25 min" after="3.5 min" pct="14" %}{% endraw %} · pct = después ÷ antes × 100 {%- endcomment -%}
+{%- assign b = site.data.home[page.lang].case.bar | default: site.data.home.en.case.bar -%}
+<div class="bars"><p class="bars__label">{{ include.label }}</p><p>{{ b.before }} {{ include.before }}</p><i aria-hidden="true"></i><p class="bars__after">{{ b.after }} {{ include.after }}</p><i class="is-after" style="width:{{ include.pct }}%" aria-hidden="true"></i></div>

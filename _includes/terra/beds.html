@@ -1,0 +1,11 @@
+{%- comment -%} Las macetas de labs: en la landing y al principio de /labs/. {%- endcomment -%}
+<div class="beds">
+  {%- for b in t.labs.beds %}
+  <article class="bed{% unless b.url %} bed--soon{% endunless %}">
+    <canvas data-pot="{{ b.pot }}" role="img" aria-label="{{ b.alt }}"></canvas>
+    <h3>{% if b.url %}<a class="under" href="{{ b.url }}">{{ b.name }}</a>{% else %}{{ b.name }}{% endif %}</h3>
+    <p>{{ b.what }}</p>
+    <p class="bed__state">{{ b.state }}</p>
+  </article>
+  {%- endfor %}
+</div>

@@ -1,0 +1,622 @@
+# Proyectos de la landing, en el orden en que se muestran.
+# El texto largo de cada uno vive en _cases/<slug>.md (y _cases/es/<slug>.md).
+#
+#   slug    nombre del archivo del caso y de su dirección: /cases/<slug>/
+#   kinds   filtros: wordpress, web-design, product
+#   track   de 2018 a 2026, un carácter por año: # activo, . no
+#   shots   capturas en verde (o usa «plate»: un dibujo ASCII)
+#   parts   casos que viven dentro de este proyecto
+
+- id: rescue
+  slug: wordpress-rescue
+  years: '2026'
+  track: '........#'
+  kinds: [wordpress]
+  en:
+    title: WordPress rescue
+    what: white-label · performance
+    desc: Elementor site for a US marine services company. Every editor save returned a 500 error, and the home took about 4 s to generate.
+    log:
+      - k: symptom
+        v: The hosting can't take it.
+      - k: catch
+        v: It wasn't the hosting. The PHP log showed 419 revisions loaded on every save, exhausting memory. On top of that, 100+ unused addon widgets cost ~80 MB per visit.
+      - k: outcome
+        v: The editor saves again. In testing, home generation dropped 64 % and memory per visit 51 %. In production, the HTML went from 797 KB to 341 KB.
+    tags: elementor · query monitor
+    plate: |
+      what one visit costs
+
+      html      before  ########################
+                after   ==========
+
+      time      before  ########################
+                after   =========
+
+      memory    before  ########################
+                after   ============
+  es:
+    title: Rescate WordPress
+    what: white-label · rendimiento
+    desc: Sitio en Elementor de una empresa de servicios marítimos de EE. UU. Cada guardado en el editor devolvía un error 500 y la portada tardaba unos 4 s en generarse.
+    log:
+      - k: síntoma
+        v: El hosting no da más.
+      - k: captura
+        v: No era el hosting. El log de PHP mostró 419 revisiones cargadas en cada guardado, hasta agotar la memoria. Además, más de 100 widgets sin uso costaban unos 80 MB por visita.
+      - k: resultado
+        v: El editor vuelve a guardar. En pruebas, la generación bajó un 64 % y la memoria por visita, un 51 %. En producción, el HTML pasó de 797 KB a 341 KB.
+    tags: elementor · query monitor
+    plate: |
+      lo que cuesta una visita
+
+      html      antes   ########################
+                ahora   ==========
+
+      tiempo    antes   ########################
+                ahora   =========
+
+      memoria   antes   ########################
+                ahora   ============
+
+- id: creatienda
+  slug: creatienda
+  years: 2024 — 2026
+  track: '......###'
+  kinds: [product]
+  parts:
+    - slug: multi-gateway
+      en: Multi-gateway
+      es: Multipasarela
+      note: payments
+      note_es: pagos
+    - slug: backoffice
+      en: BackOffice
+      es: BackOffice
+      note: metrics panel
+      note_es: panel de métricas
+  en:
+    title: Creatienda
+    what: product · multi-tenant SaaS
+    desc: Multi-tenant e-commerce SaaS for merchants in Chile. I was the lead contributor, in a core team of two.
+    log:
+      - k: symptom
+        v: 'The worst failures logged nothing: the panel said “connected” and nothing was sent.'
+      - k: catch
+        v: Stores ready in advance, one queue per integration, and commands that explain the silence.
+      - k: outcome
+        v: 117 releases in four and a half months. Critical modules respond 20 % faster.
+    tags: laravel · spatie multitenancy
+    plate: |
+      store  store  store  store  store  store
+        |      |      |      |      |      |
+        +------+------+--+---+------+------+
+                         |
+           +-------------+-------------+
+           |  orders  |  stock  |  ..  |
+           +---------------------------+
+                 service layer, SOLID
+           +---------------------------+
+           |        one codebase       |
+           +---------------------------+
+  es:
+    title: Creatienda
+    what: producto · SaaS multi-tenant
+    desc: SaaS multi-tenant de comercio electrónico para comerciantes de Chile. Fui el contribuidor principal, en un núcleo de dos personas.
+    log:
+      - k: síntoma
+        v: 'Los peores fallos no dejaban rastro: el panel decía «conectado» y no se enviaba nada.'
+      - k: captura
+        v: Tiendas listas de antemano, una cola por integración y comandos que explican el silencio.
+      - k: resultado
+        v: 117 versiones en cuatro meses y medio. Los módulos críticos responden un 20 % más rápido.
+    tags: laravel · spatie multitenancy
+    plate: |
+      tienda tienda tienda tienda tienda tienda
+        |      |      |      |      |      |
+        +------+------+--+---+------+------+
+                         |
+           +-------------+-------------+
+           |  pedidos |  stock  |  ..  |
+           +---------------------------+
+                 capa servicios, SOLID
+           +---------------------------+
+           |        un solo código      |
+           +---------------------------+
+
+- id: papers
+  slug: two-papers
+  years: '2026'
+  track: '........#'
+  kinds: [web-design, wordpress]
+  shots:
+    - src: /assets/images/works/dover.png
+      width: 760
+      height: 475
+      alt: 'The Dover Street Examiner: a heavy grotesque headline'
+      alt_es: 'The Dover Street Examiner: un titular en grotesca pesada'
+    - src: /assets/images/works/clute.png
+      width: 760
+      height: 475
+      alt: 'Clute Institute: a high-contrast serif headline'
+      alt_es: 'Clute Institute: un titular en serif de alto contraste'
+  links:
+    - url: https://www.doverstreet.org
+      en: dover ↗
+      es: dover ↗
+    - url: https://www.cluteinstitute-onlinejournals.com
+      en: clute ↗
+      es: clute ↗
+  en:
+    title: Two papers
+    what: web design · visual system
+    desc: Same agency, weeks apart. The same Elementor. Two identities with nothing in common, on purpose.
+    log:
+      - k: brief
+        v: 'Login details and two adjectives: “modern and pretty”. No design, no guide, nothing to inherit.'
+      - k: call
+        v: Dover’s voice was already paranoid parody, so direct it straight. Clute goes teal instead of every newspaper’s navy.
+      - k: shipped
+        v: Identity, visual system and the site running. Twice, without repeating a single decision.
+    tags: elementor · ui
+  es:
+    title: Dos diarios
+    what: diseño web · sistema visual
+    desc: Misma agencia, semanas de diferencia. El mismo Elementor. Dos identidades sin nada en común, a propósito.
+    log:
+      - k: encargo
+        v: 'Los accesos y dos adjetivos: «moderna y linda». Sin diseño, sin guía, nada que heredar.'
+      - k: criterio
+        v: La voz de Dover ya era una parodia paranoica, así que se dirige en serio. Clute va en turquesa y no en el azul de todo periódico.
+      - k: entrega
+        v: Identidad, sistema visual y el sitio funcionando. Dos veces, sin repetir una sola decisión.
+    tags: elementor · ui
+
+- id: moss
+  slug: moss-spa-yoga
+  years: '2026'
+  track: '........#'
+  kinds: [web-design, wordpress]
+  shots:
+    - src: /assets/images/works/moss-spa-yoga.png
+      width: 1520
+      height: 950
+      alt: 'Moss Spa Yoga: a large serif headline beside a yoga pose under an arch'
+      alt_es: 'Moss Spa Yoga: un gran titular en serif junto a una postura de yoga bajo un arco'
+  links:
+    - url: https://web.archive.org/web/20260617063518/https://www.moss-spayoga.com/
+      en: before ↗
+      es: antes ↗
+    - url: https://moss-spayoga.com/
+      en: live ↗
+      es: ahora ↗
+  en:
+    title: Moss Spa Yoga
+    what: redesign · yoga and local finds
+    desc: A yoga instructor who also recommends healthy local businesses. The site now shows both.
+    log:
+      - k: brief
+        v: A stock theme that had always looked like one, and a person worth noticing behind it.
+      - k: call
+        v: A class and a local find share the first screen. The journal gets its own page.
+      - k: shipped
+        v: New design, live. Cream, moss and a touch of clay.
+    tags: elementor · ui
+  es:
+    title: Moss Spa Yoga
+    what: rediseño · yoga y hallazgos locales
+    desc: Una instructora de yoga que también recomienda negocios locales sanos. El sitio ahora muestra las dos cosas.
+    log:
+      - k: encargo
+        v: Un tema genérico que siempre se notó, y una persona que valía la pena detrás.
+      - k: criterio
+        v: Una clase y un hallazgo local comparten la primera pantalla. El diario tiene su propia página.
+      - k: entrega
+        v: Diseño nuevo, en vivo. Crema, musgo y un toque de arcilla.
+    tags: elementor · ui
+
+- id: kangaroo
+  slug: kangaroo-oc-reviews
+  years: '2026'
+  track: '........#'
+  kinds: [web-design, wordpress]
+  shots:
+    - src: /assets/images/works/kangaroo-home.png
+      width: 1520
+      height: 950
+      alt: 'Kangaroo OC Reviews: Don’t Stop the Music in poster type'
+      alt_es: 'Kangaroo OC Reviews: «Don’t Stop the Music» en letra de afiche'
+  links:
+    - url: https://web.archive.org/web/20260812062226/https://kangarooampcovers.com/
+      en: before ↗
+      es: antes ↗
+    - url: https://kangarooampcovers.com/
+      en: live ↗
+      es: ahora ↗
+  en:
+    title: Kangaroo OC Reviews
+    what: redesign · rock and roll blog
+    desc: A retired rocker who blogs about amps and pest control with the same swagger. Everything could change except his words.
+    log:
+      - k: brief
+        v: Make it modern, keep all the language, and give the home something more than a list of posts.
+      - k: call
+        v: 'The home is built like a record: liner notes, a setlist, the latest post up front.'
+      - k: shipped
+        v: A real home and a blog page that holds the blog.
+    tags: elementor · type
+  es:
+    title: Kangaroo OC Reviews
+    what: rediseño · blog de rock and roll
+    desc: Un rockero retirado que escribe de amplificadores y de plagas con el mismo desparpajo. Todo podía cambiar, menos sus palabras.
+    log:
+      - k: encargo
+        v: Modernizarlo, conservar todos los textos y darle a la portada algo más que una lista de entradas.
+      - k: criterio
+        v: 'La portada se arma como un disco: notas, setlist y la última entrada al frente.'
+      - k: entrega
+        v: Una portada de verdad y una página de blog que contiene el blog.
+    tags: elementor · tipografía
+
+- id: quelimmo
+  slug: if-it-cant-be-france
+  years: '2026'
+  track: '........#'
+  kinds: [web-design, wordpress]
+  shots:
+    - src: /assets/images/works/if-it-cant-be-france.png
+      width: 1520
+      height: 950
+      alt: 'If It Can’t Be France: a serif headline over a Californian beach'
+      alt_es: 'If It Can’t Be France: un titular en serif sobre una playa de California'
+  links:
+    - url: https://web.archive.org/web/20260721074148/https://quelimmo.com/
+      en: before ↗
+      es: antes ↗
+    - url: https://quelimmo.com/
+      en: live ↗
+      es: ahora ↗
+  en:
+    title: If It Can’t Be France
+    what: redesign · review journal
+    desc: An old real estate site turned into a review journal, narrated by a man who thinks nothing beats France.
+    log:
+      - k: brief
+        v: Make it current and closer to a review journal, keeping the eye for cool properties.
+      - k: call
+        v: Pierre gets the cover, and 24 scattered subjects become a menu with three courses.
+      - k: shipped
+        v: One publication, with properties in a section of their own.
+    tags: elementor · editorial
+  es:
+    title: If It Can’t Be France
+    what: rediseño · diario de reseñas
+    desc: Un viejo sitio inmobiliario convertido en diario de reseñas, narrado por un hombre convencido de que nada supera a Francia.
+    log:
+      - k: encargo
+        v: Ponerlo al día y acercarlo a un diario de reseñas, sin perder el ojo para las propiedades bonitas.
+      - k: criterio
+        v: Pierre se queda con la portada, y 24 temas sueltos se vuelven un menú de tres tiempos.
+      - k: entrega
+        v: Una sola publicación, con las propiedades en su propia sección.
+    tags: elementor · editorial
+
+- id: redirection
+  slug: redirection
+  years: '2026'
+  track: '........#'
+  kinds: [web-design, wordpress]
+  shots:
+    - src: /assets/images/works/redirection-home.png
+      width: 1520
+      height: 950
+      alt: 'Redirection: three freeway signs hang over the headline'
+      alt_es: 'Redirection: tres letreros de autopista cuelgan sobre el titular'
+  links:
+    - url: https://web.archive.org/web/20250312132206/https://www.redirectionsomatics.com/
+      en: before ↗
+      es: antes ↗
+    - url: https://www.redirectionsomatics.com/
+      en: live ↗
+      es: ahora ↗
+  en:
+    title: Redirection
+    what: redesign · SoCal business guide
+    desc: 'A review journal for Southern California, rebuilt as the one thing everyone there shares: the freeway.'
+    log:
+      - k: brief
+        v: The theme had stopped working and a default took its place. Design freedom, as long as it was cool.
+      - k: call
+        v: Counties are overhead signs, categories are numbered exits, the newsletter is a rest stop.
+      - k: shipped
+        v: One idea that holds from the logo to the footer.
+    tags: elementor pro · concept
+  es:
+    title: Redirection
+    what: rediseño · guía de negocios de SoCal
+    desc: 'Un diario de reseñas del sur de California, rehecho como lo único que todos comparten allá: la autopista.'
+    log:
+      - k: encargo
+        v: El tema había dejado de funcionar y uno por defecto tomó su lugar. Libertad de diseño, con tal de que quedara genial.
+      - k: criterio
+        v: Los condados son letreros aéreos, las categorías son salidas numeradas y el boletín es un área de descanso.
+      - k: entrega
+        v: Una idea que se sostiene del logo al pie.
+    tags: elementor pro · concepto
+
+- id: ale
+  slug: alexandra-sanchez
+  years: '2026'
+  track: '........#'
+  kinds: [web-design]
+  shots:
+    - src: /assets/images/works/alexandra-sanchez.png
+      width: 1520
+      height: 950
+      alt: A 404 page with flowers growing from the ground
+      alt_es: Una página 404 con flores que crecen desde el suelo
+  links:
+    - url: https://alexandra-sanchez-portafolio.ale-working95.workers.dev/
+      en: visit ↗
+      es: visitar ↗
+  en:
+    title: Alexandra Sánchez
+    what: portfolio · SEO · generative garden
+    desc: 'The portfolio of an SEO and content strategist: a garden for people, a plain document for machines.'
+    log:
+      - k: wait
+        v: A recruiter should see in under a minute what she does, and with what proof.
+      - k: caught
+        v: Flowers generated by code, content written once, and text that is always in the page, scripts or not.
+      - k: reopen
+        v: Online since December 2026. Her own domain comes in January.
+    tags: astro · gsap · cloudflare
+  es:
+    title: Alexandra Sánchez
+    what: portafolio · SEO · jardín generativo
+    desc: 'El portafolio de una estratega SEO y de contenidos: un jardín para las personas, un documento sencillo para las máquinas.'
+    log:
+      - k: espera
+        v: Quien contrata debía ver en menos de un minuto qué hace, y con qué pruebas.
+      - k: captura
+        v: Flores generadas por código, contenido escrito una sola vez y un texto que siempre está en la página, con o sin scripts.
+      - k: reabre
+        v: En línea desde diciembre de 2026. Su dominio propio llega en enero.
+    tags: astro · gsap · cloudflare
+
+- id: housing
+  slug: housing-nonprofit-oregon
+  years: '2026'
+  track: '........#'
+  kinds: [wordpress]
+  en:
+    title: Housing nonprofit, Oregon
+    what: nonprofit · build from mockup
+    desc: The website of an organization that builds housing. I built the site in WPBakery from a mockup that was already approved.
+    log:
+      - k: wait
+        v: The design was closed in Adobe XD, and the page builder was already chosen.
+      - k: caught
+        v: 'I measured every section and corrected what the builder adds on its own: gaps, margins, sizes.'
+      - k: reopen
+        v: A few pixels from the design at 1920 px. In staging, ahead of launch.
+    tags: thegem · wpbakery · css
+    plate: |
+      mockup                      measured
+
+      +--------------------+
+      |  hero              |      720 px
+      +------+------+------+
+      | call | call | call |      230 px
+      +------+------+------+
+      |  the problem       |      500 px
+      +--------------------+
+      |  support housing   |      340 px
+      +--------------------+
+      |  2025 impact       |      436 px
+      +--------------------+
+  es:
+    title: Fundación de vivienda, Oregon
+    what: sin ánimo de lucro · desde mockup
+    desc: El sitio de una organización que construye vivienda. Lo construí en WPBakery desde un mockup que ya estaba aprobado.
+    log:
+      - k: espera
+        v: El diseño estaba cerrado en Adobe XD y el constructor de páginas ya estaba elegido.
+      - k: captura
+        v: 'Medí cada sección y corregí lo que el constructor agrega por su cuenta: huecos, márgenes, tamaños.'
+      - k: reabre
+        v: A pocos píxeles del diseño a 1920 px. En staging, antes del lanzamiento.
+    tags: thegem · wpbakery · css
+    plate: |
+      mockup                      medido
+
+      +--------------------+
+      |  hero              |      720 px
+      +------+------+------+
+      | botón| botón| botón|      230 px
+      +------+------+------+
+      |  el problema       |      500 px
+      +--------------------+
+      |  apoyar vivienda   |      340 px
+      +--------------------+
+      |  impacto 2025      |      436 px
+      +--------------------+
+
+- id: amanda
+  slug: amanda-escalona
+  years: '2025'
+  track: '.......#.'
+  kinds: [web-design]
+  shots:
+    - src: /assets/images/works/amanda-escalona.png
+      width: 760
+      height: 475
+      alt: 'Amanda Escalona: a typographic portfolio on a dark ground'
+      alt_es: 'Amanda Escalona: un portafolio tipográfico sobre fondo oscuro'
+  links:
+    - url: https://web.archive.org/web/20200909113858/https://amandaescalona.github.io/
+      en: before ↗
+      es: antes ↗
+    - url: https://amandaescalona.github.io/
+      en: live ↗
+      es: ahora ↗
+  en:
+    title: Amanda Escalona
+    what: landing page · bilingual
+    desc: A freelance copywriter's site is her sales channel. The only material was her own writing, in two languages.
+    log:
+      - k: brief
+        v: A working copywriter selling in Spanish and English, on a 2020 site running a default theme.
+      - k: call
+        v: There was no photography to lean on, so the type system had to carry the design.
+      - k: shipped
+        v: 'Custom build: type system, dark palette and bilingual structure.'
+    tags: type system · jekyll
+  es:
+    title: Amanda Escalona
+    what: landing page · bilingüe
+    desc: El sitio de una copywriter independiente es su canal de venta. El único material era su propia escritura, en dos idiomas.
+    log:
+      - k: encargo
+        v: Una copywriter en ejercicio que vende en español y en inglés, sobre un sitio de 2020 con un tema por defecto.
+      - k: criterio
+        v: No había fotografía en la que apoyarse, así que el sistema tipográfico tenía que sostener el diseño.
+      - k: entrega
+        v: 'Construcción a medida: sistema tipográfico, paleta oscura y estructura bilingüe.'
+    tags: sistema tipográfico · jekyll
+
+- id: deep
+  slug: deep-wordpress
+  years: 2018 — 2024
+  track: '#######..'
+  kinds: [wordpress]
+  en:
+    title: Deep WordPress
+    what: themes · plugins · stores
+    desc: Themes, custom plugins and WooCommerce stores under ongoing maintenance.
+    log:
+      - k: symptom
+        v: Third-party plugins doing almost what was needed.
+      - k: catch
+        v: Custom plugins and load optimization.
+      - k: outcome
+        v: Fewer dependencies, fewer tickets.
+    tags: woocommerce · performance
+    plate: |
+      wp-content/
+      |
+      +-- themes/
+      |   +-- custom/           ########
+      |
+      +-- plugins/
+      |   +-- custom/           ############
+      |   +-- third-party/      ##
+      |
+      +-- woocommerce stores    ########
+  es:
+    title: WordPress a fondo
+    what: temas · plugins · tiendas
+    desc: Temas, plugins a medida y tiendas WooCommerce con mantenimiento continuo.
+    log:
+      - k: síntoma
+        v: Plugins de terceros que hacían casi lo que hacía falta.
+      - k: captura
+        v: Plugins a medida y optimización de carga.
+      - k: resultado
+        v: Menos dependencias, menos incidencias.
+    tags: woocommerce · rendimiento
+    plate: |
+      wp-content/
+      |
+      +-- themes/
+      |   +-- custom/           ########
+      |
+      +-- plugins/
+      |   +-- custom/           ############
+      |   +-- third-party/      ##
+      |
+      +-- tiendas woocommerce   ########
+
+- id: menu
+  slug: menumaestro
+  years: 2018 — 2024
+  track: '#######..'
+  kinds: [product]
+  shots:
+    - src: /assets/images/works/menumaestro.png
+      width: 760
+      height: 475
+      alt: A restaurant menu published with MenúMaestro
+      alt_es: El menú de un restaurante publicado con MenúMaestro
+  en:
+    title: MenúMaestro
+    what: own product · digital menus
+    desc: My own product. Digital QR menus for restaurants, built in four steps.
+    log:
+      - k: symptom
+        v: Changing one price meant reprinting the menu.
+      - k: catch
+        v: Product upload, style editor and a unique URL.
+      - k: outcome
+        v: The menu updates without going back to print.
+    tags: php · qr
+  es:
+    title: MenúMaestro
+    what: producto propio · menús digitales
+    desc: Producto propio. Menús digitales con código QR para restaurantes, montados en cuatro pasos.
+    log:
+      - k: síntoma
+        v: Cambiar un precio significaba reimprimir el menú.
+      - k: captura
+        v: Carga de productos, editor de estilo y una URL única.
+      - k: resultado
+        v: El menú se actualiza sin volver a la imprenta.
+    tags: php · qr
+
+- id: care
+  slug: care-platform
+  years: 2019 — 2021
+  track: .###.....
+  kinds: [product]
+  en:
+    title: Care platform
+    what: custom platform · health
+    desc: Custom platform for a psychological care center for children with special needs.
+    log:
+      - k: symptom
+        v: Requirements changed faster than the code.
+      - k: catch
+        v: Module refactors and evolutionary maintenance.
+      - k: outcome
+        v: A stable base to keep adding without breaking.
+    tags: laravel · plain php · sensitive domain
+    plate: |
+      requirements   ~~/\~~/\/\~~~/\~/\/\~~/\~
+
+
+      modules        [##]  [##]  [##]  [##]
+                       |     |     |     |
+      base           ==+=====+=====+=====+=====
+                     ==========================
+                       it stops moving here
+  es:
+    title: Acompañamiento
+    what: plataforma a medida · salud
+    desc: Plataforma a medida para un centro de atención psicológica de niños con necesidades especiales.
+    log:
+      - k: síntoma
+        v: Los requerimientos cambiaban más rápido que el código.
+      - k: captura
+        v: Refactor de módulos y mantenimiento evolutivo.
+      - k: resultado
+        v: Una base estable para seguir sumando sin romper.
+    tags: laravel · php nativo · dominio sensible
+    plate: |
+      requerimiento  ~~/\~~/\/\~~~/\~/\/\~~/\~
+
+
+      módulos        [##]  [##]  [##]  [##]
+                       |     |     |     |
+      base           ==+=====+=====+=====+=====
+                     ==========================
+                       aquí deja de moverse

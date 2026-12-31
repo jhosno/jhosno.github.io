@@ -1,0 +1,51 @@
+---
+layout: none
+---
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.home[lang] -%}
+{%- assign l = site.data.labs[lang] -%}
+{%- assign d = l.dionaea -%}{%- assign k = l.clio -%}{%- assign i = l.idea -%}
+{%- assign other = t.other.lang -%}
+{%- assign mail = site.data.home.mail -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+{% include terra/head.html %}
+</head>
+<body class="case lab-page" id="top">
+<a class="skip" href="#main">{{ t.skip }}</a>
+
+<header class="bar bar--case">
+  <a class="mark" href="{{ t.home }}">JHOSNO</a>
+  <a href="{{ t.home }}">{{ l.home }}</a>
+  <a href="{{ page.alternates[other] }}" hreflang="{{ other }}" lang="{{ other }}" data-lang="{{ other }}">{{ t.other.name }}</a>
+  <a class="pill" href="mailto:{{ mail }}"><i aria-hidden="true">●</i>{{ t.open }}</a>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <h1 class="case__title case__title--short">{{ l.title }}</h1>
+    <p class="case__thesis">{{ l.thesis }}</p>
+  </div>
+
+  <!-- Lo que está creciendo -->
+  <section class="wrap" id="experiments" aria-label="{{ l.growing }}">
+    {% include terra/beds.html %}
+  </section>
+
+  {% include labs/dionaea.html %}
+  {% include labs/clio.html %}
+  {% include labs/thesis.html %}
+
+  <div class="wrap">
+    <nav class="next" aria-label="{{ l.next.label }}">
+      <div><span>{{ l.next.label }}</span><a href="{{ l.next.url }}">{{ l.next.text }}</a></div>
+      <a href="mailto:{{ mail }}">{{ t.case.write }}</a>
+    </nav>
+  </div>
+</main>
+{% include terra/footer.html %}
+
+<script type="module" src="{{ '/assets/js/labs.js' | relative_url }}"></script>
+</body>
+</html>
