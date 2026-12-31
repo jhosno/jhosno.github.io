@@ -5,7 +5,7 @@
     {% for pkg in site.data.services.packages %}
     <div class="pkg">
       <span class="pkg__k" data-i18n="{{ pkg.key }}">{{ pkg.label }}</span>
-      <h3 class="pkg__name" data-i18n="{{ pkg.key }}n">{{ pkg.name }}</h3>
+      <h3 class="pkg__name" id="pkg-{{ pkg.key }}" data-i18n="{{ pkg.key }}n">{{ pkg.name }}</h3>
       <p class="pkg__price">${{ pkg.price | replace: "–", "<wbr>–" }}<small data-i18n="once">USD · one-time</small></p>
       <dl>
         <div><dt data-i18n="pg">pages</dt><dd data-i18n="{{ pkg.key }}p">{{ pkg.pages }}</dd></div>
@@ -17,6 +17,7 @@
         {% endfor %}
       </ul>
       {% if pkg.excludes %}<p class="pkg__x" data-i18n="{{ pkg.excludes.key }}">{{ pkg.excludes.text }}</p>{% endif %}
+      <a class="btn pkg__cta" href="#talk" aria-describedby="pkg-{{ pkg.key }}" data-ga-event="select_plan" data-ga-plan-id="{{ pkg.key }}" data-ga-plan-name="{{ pkg.name }}" data-i18n="pick">choose this plan ↓</a>
     </div>
     {% endfor %}
   </div>

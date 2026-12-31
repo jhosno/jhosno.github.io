@@ -20,6 +20,7 @@
         if (!asset) return;
         link.href = asset.browser_download_url;
         link.title = release.tag_name;
+        link.setAttribute("data-ga-app-version", release.tag_name); // GA4 param, see analytics.js
       });
     })
     .catch(function () {});

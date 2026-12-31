@@ -191,10 +191,10 @@ Fair.</pre>
       <h3 class="big"><span>{{ t.b1 }}</span><em>{{ t.b2 }}</em></h3>
       <div>
         <ul class="os">
-          <li><div><b>Windows</b><small class="ph">{{ t.rdy }}</small></div><a class="btn" href="{{ c.repo }}/releases/latest" data-asset="exe">{{ t.dl }}</a></li>
-          <li><div><b>Linux</b><small class="ph">{{ t.deb }}</small></div><a class="btn" href="{{ c.repo }}/releases/latest" data-asset="deb">{{ t.dl }}</a></li>
-          <li><div><b>Linux</b><small class="ph">{{ t.aimg }}</small></div><a class="btn" href="{{ c.repo }}/releases/latest" data-asset="appimage">{{ t.dl }}</a></li>
-          <li><div><b>Android</b><small class="ph">{{ t.apk }}</small></div><a class="btn btn--ghost" href="{{ c.repo }}/releases/latest" data-asset="apk">{{ t.dl }}</a></li>
+          <li><div><b>Windows</b><small class="ph">{{ t.rdy }}</small></div><a class="btn" href="{{ c.repo }}/releases/latest" data-asset="exe" data-ga-event="clio_download" data-ga-download-platform="windows" data-ga-download-format="exe">{{ t.dl }}</a></li>
+          <li><div><b>Linux</b><small class="ph">{{ t.deb }}</small></div><a class="btn" href="{{ c.repo }}/releases/latest" data-asset="deb" data-ga-event="clio_download" data-ga-download-platform="linux" data-ga-download-format="deb">{{ t.dl }}</a></li>
+          <li><div><b>Linux</b><small class="ph">{{ t.aimg }}</small></div><a class="btn" href="{{ c.repo }}/releases/latest" data-asset="appimage" data-ga-event="clio_download" data-ga-download-platform="linux" data-ga-download-format="appimage">{{ t.dl }}</a></li>
+          <li><div><b>Android</b><small class="ph">{{ t.apk }}</small></div><a class="btn btn--ghost" href="{{ c.repo }}/releases/latest" data-asset="apk" data-ga-event="clio_download" data-ga-download-platform="android" data-ga-download-format="apk">{{ t.dl }}</a></li>
           <li class="off"><div><b>{{ t.obp }}</b><small>{{ t.obs }}</small></div><span class="chip chip--next"><i></i><span>{{ t.next }}</span></span></li>
         </ul>
         <div class="repo"><span>{{ t.src }}</span><a href="{{ c.repo }}">github.com/jhosnodev/clio_reader</a></div>
