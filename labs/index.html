@@ -122,7 +122,7 @@ breadcrumbs:
       <h2 class="u-sr" id="expHead" data-i18n="b2">Experiments</h2>
       <ul class="index" id="labIndex">
         <li><a href="#dionaea"><span class="index__t">Dionaea</span><span class="index__d" data-i18n="i1d">state machine in ascii</span><span class="index__d" data-i18n="st1">live</span></a></li>
-        <li><a href="/labs/clio/"><span class="index__t">Clio Reader</span><span class="index__d" data-i18n="i2d">local-first reader</span><span class="index__d" data-i18n="st2">in development</span></a></li>
+        <li><a href="/labs/clio/"><span class="index__t">Clio Reader</span><span class="index__d" data-i18n="i2d">epub · pdf · cbz · markdown reader</span><span class="index__d" data-i18n="st2">public beta</span></a></li>
       </ul>
     </div>
   </section>
@@ -177,26 +177,25 @@ breadcrumbs:
   <article class="lab" id="clio" data-lab style="border-top:var(--line) solid var(--ink-dim)">
     <div class="wrap lab__grid">
       <div class="lab__vis">
-        <div class="slab" id="bookSlab" role="img" aria-label="An open book drawn in ASCII characters, its pages slowly turning.">
-          <pre id="book" aria-hidden="true"></pre>
-          <span class="slab__tag" data-i18n="spec2">clio · live</span>
-          <span class="slab__hint">page <i id="pageNo">001</i></span>
-        </div>
-        <p class="cap" data-i18n="cap2">The book from Clio's landing, rendered live in ASCII: every page is drawn in 3D and shaded each frame.</p>
+        <a class="slab slab--pic" href="/labs/clio/">
+          <img src="{{ '/assets/images/clio/clio-scene.webp' | relative_url }}" alt="Clio Reader: Clio, the muse of history, sitting by a pink lake at dawn, in pixel art. Behind her, a road sign forbids clouds." data-i18n-alt="clalt" width="1536" height="1152" loading="lazy" />
+          <span class="slab__tag" data-i18n="spec2">clio · pixel art</span>
+        </a>
+        <p class="cap" data-i18n="cap2">Clio, the muse of history, redrawn in pixels from an engraving by Hendrick Goltzius, around 1592.</p>
       </div>
       <div>
-        <div class="lab__head"><span class="idx" data-i18n="cl0">lab · 2026</span><span class="status"><i></i><span data-i18n="st2">in development</span></span></div>
+        <div class="lab__head"><span class="idx" data-i18n="cl0">lab · 2026</span><span class="status"><i></i><span data-i18n="st2">public beta</span></span></div>
         <h2 class="lab__title"><a href="/labs/clio/">Clio<br>Reader</a></h2>
         <div class="prose">
-          <p data-i18n="cl1">A local-first reader that keeps what you read: highlights and notes tied to their exact passage, stored in SQLite on your machine and exported to Markdown, ready for Obsidian. The desktop reader runs on Windows and Linux; an Obsidian plugin comes next and Android after that.</p>
+          <p data-i18n="cl1">A free, open-source reader for EPUB, PDF, CBZ and Markdown that keeps what you read: highlights and notes stay tied to their exact passage, live on your device and export to Markdown, ready for Obsidian. No account, no cloud. It runs on Windows and Linux, with an early beta for Android; an Obsidian plugin is in the works.</p>
           <p data-i18n-html="cl2"><strong>The symptom.</strong> I wanted my Zettelkasten notes in my Obsidian vault while I read. I could not find a Windows reader I liked, much less one that played well with Obsidian. My notes kept ending up sealed inside each EPUB reader, and the EPUB plugins inside Obsidian never felt comfortable.</p>
         </div>
         <dl class="dl dl--top">
           <div><dt data-i18n="k8">landing</dt><dd><a href="/labs/clio/" data-i18n="clink">see clio reader →</a></dd></div>
-          <div><dt data-i18n="k6">status</dt><dd data-i18n="st2">in development</dd></div>
-          <div><dt>stack</dt><dd class="ph" data-i18n="tbc">[to confirm]</dd></div>
-          <div><dt>repo</dt><dd class="ph" data-i18n="repo">[link when public]</dd></div>
-          <div><dt data-i18n="k7">started</dt><dd class="ph" data-i18n="date">[date]</dd></div>
+          <div><dt data-i18n="k6">status</dt><dd data-i18n="st2">public beta</dd></div>
+          <div><dt>stack</dt><dd>typescript · electron · react · expo</dd></div>
+          <div><dt>repo</dt><dd><a href="https://github.com/jhosnodev/clio_reader" target="_blank" rel="noopener">github ↗</a> · mit</dd></div>
+          <div><dt data-i18n="k7">started</dt><dd data-i18n="date">august 2026</dd></div>
         </dl>
       </div>
     </div>

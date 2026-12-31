@@ -247,112 +247,6 @@
     })(t0);
   }
 
-  /* Clio specimen: the same ASCII book as the Clio landing, in its own scope */
-  (function () {
-  /* ============================================================
-     THE BOOK — a 3D open book rasterized to ASCII each frame.
-     Pages are hinged on the spine and travel right to left; each
-     sample is z-buffered and shaded by its normal against one light.
-     Same ramp and same cell rules as the Dionaea.
-     ============================================================ */
-  var RAMP = " .:-=+*#%@", RN = RAMP.length - 1;
-  var stage = document.getElementById("bookSlab"), pre = document.getElementById("book"), pageNo = document.getElementById("pageNo");
-  var C = 0, R = 0, AR = .6, Z = null, L = null, S = 1, CX0 = 0, CY0 = 0;
-  function hash(i) { var n = Math.sin(i * 12.9898) * 43758.5453; return n - Math.floor(n); }
-  function measure() {
-    var b = stage.getBoundingClientRect();
-    var px = Math.max(5, Math.min(10, b.width / 92));
-    pre.style.setProperty("--bcell", px + "px");
-    var s = document.createElement("span");
-    s.style.cssText = "position:absolute;visibility:hidden;white-space:pre;line-height:1;letter-spacing:0;font-family:" + getComputedStyle(pre).fontFamily + ";font-size:" + px + "px";
-    s.textContent = "0000000000"; document.body.appendChild(s);
-    var r = s.getBoundingClientRect(); document.body.removeChild(s);
-    var cw = r.width / 10 || px * .6, ch = r.height || px;
-    AR = cw / ch; C = Math.floor(b.width / cw); R = Math.floor(b.height / ch);
-    Z = new Float32Array(C * R); L = new Float32Array(C * R);
-    S = Math.min(R * .56, C * AR * .36); CX0 = C * .46; CY0 = R * .7;
-  }
-
-  var N = 26, W = 1.0, H = 1.42, TAU = .62;
-  var LX = -.35, LY = .55, LZ = .76;          /* light: upper left, toward viewer */
-  function rasterPage(phi0, bend, edge, t, yaw) {
-    var cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(TAU), st = Math.sin(TAU);
-    var NU = Math.max(18, Math.round(C * .26)), NV = Math.max(24, Math.round(R * .8));
-    var x = 0, z = 0, du = W / NU;
-    for (var iu = 0; iu <= NU; iu++) {
-      var u = iu / NU, phi = phi0 + bend * u;
-      x += Math.cos(phi) * du; z += Math.sin(phi) * du;
-      var nx = -Math.sin(phi), nz = Math.cos(phi);
-      var nX = nx * cy, nY = nx * sy;
-      var nDepth = -nY * ct + nz * st, nUp = nz * ct + nY * st;
-      var lum = Math.abs(nX * LX + nUp * LY + nDepth * LZ);
-      for (var iv = 0; iv <= NV; iv++) {
-        var v = iv / NV, y = (v - .5) * H;
-        var X = x * cy - y * sy, Y = x * sy + y * cy;
-        var up = z * ct + Y * st, depth = -Y * ct + z * st;
-        var k = 4 / (4 - depth);
-        var col = Math.round(CX0 + X * S * k / AR), row = Math.round(CY0 - up * S * k);
-        if (col < 0 || col >= C || row < 0 || row >= R) continue;
-        var j = row * C + col;
-        if (depth <= Z[j]) continue;
-        Z[j] = depth;
-        var val = .06 + lum * .62;
-        /* lines of text on the page, faint at the margins */
-        if (u > .14 && u < .9 && v > .1 && v < .9 && (v * 30 % 1) < .45) val *= .35;
-        /* page edges read as rules */
-        if (iu === NU) val = Math.max(val, .92 * edge); else if (iv === 0 || iv === NV) val = Math.max(val, .62 * edge);
-        val += (hash(j + iu) - .5) * .12;
-        L[j] = val;
-      }
-    }
-  }
-  function frame(t) {
-    Z.fill(-99); L.fill(0);
-    var yaw = .32 + Math.sin(t * .23) * .07;
-    var order = [];
-    for (var i = 0; i < N; i++) {
-      var s = (i / N + t * .045) % 1;
-      var e = .5 - .5 * Math.cos(Math.PI * s);                 /* pages pile up at both covers */
-      var phi = .07 + (Math.PI - .14) * (1 - e);
-      order.push(phi);
-    }
-    /* covers: flat-ish boards under the stacks */
-    rasterPage(.03, 0, .6, t, yaw); rasterPage(Math.PI - .03, 0, .6, t, yaw);
-    for (var k = 0; k < N; k++) {
-      var p = order[k], lift = Math.sin(p);
-      var bend = (p < Math.PI / 2 ? .5 : -.5) * lift * lift;      /* flying pages curl toward vertical */
-      rasterPage(p, bend, 1, t, yaw);
-    }
-    var out = new Array(R);
-    for (var r = 0; r < R; r++) {
-      var line = "";
-      for (var c = 0; c < C; c++) {
-        var v = L[r * C + c];
-        if (v <= 0 && hash(r * 977 + c + Math.floor(t * 3)) > .996) { line += "."; continue; }   /* dust */
-        line += v <= .12 ? " " : RAMP.charAt(v >= 1 ? RN : (v * RN) | 0);
-      }
-      out[r] = line;
-    }
-    pre.textContent = out.join("\n");
-    var n = (Math.floor(t * .045 * N) % 999) + 1;
-    pageNo.textContent = ("00" + n).slice(-3);
-  }
-
-  measure();
-  if (REDUCE) frame(6.5);
-  else {
-    var vis = true, last = 0, t0 = performance.now();
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(stage);
-    var rz; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(measure, 180); });
-    (function loop(now) {
-      requestAnimationFrame(loop);
-      if (!vis || now - last < 40) return;   /* 25 fps, paused off-screen */
-      last = now; frame((now - t0) / 1000);
-    })(t0);
-  }
-
-  })();
-
   /* ============================================================
      LANGUAGES — the site's own mechanism: English in the HTML,
      Spanish as a layer.
@@ -379,7 +273,7 @@
     s3k:"el visitante", s3:"es la presa", s4k:"prueba", s4:"verificable sobre afirmado",
     credit:"El magenta, el violeta, el ASCII y el glitch son la ejecución actual de esas cuatro. Pueden cambiar. Las cuatro, no.",
     b2:"Experimentos", b2s:"explorar ✳ romper ✳ imaginar ✳ crear",
-    i1d:"máquina de estados en ascii", i2d:"lector local", st1:"en vivo", st2:"en desarrollo",
+    i1d:"máquina de estados en ascii", i2d:"lector de epub · pdf · cbz · markdown", st1:"en vivo", st2:"beta pública",
     spec:"espécimen · vivo", hint:"acercate a la boca grande", caught:"capturas en esta visita",
     d0:"lab · ascii · 2026",
     d1:"La planta del hero del portafolio es una atrapamoscas escrita en ASCII y reconstruida en cada fotograma. Cada lóbulo es un arco de lente con bisagra en el peciolo, con dientes abiertos en abanico hacia la punta. Abrir y cerrar es <strong>un solo número por cepo</strong>.",
@@ -387,18 +281,20 @@
     exc:"extracto",
     d3:"Primero se da forma, después atrapa. Y cuando entrás al sitio tu cursor es un bicho, <em>\\#/</em>, y la planta te espera a vos en vez de a su propia mosca. El espécimen de esta página corre la misma geometría y los mismos tiempos.",
     k1:"estados", k2:"mordida", k3:"reapertura", k3v:"2.4 s · power2.inOut · tras 0.7 s", k4:"rampa", k5:"vive en", trap:"cepo de contacto ↗",
-    spec2:"clio · vivo", cap2:"El libro de la landing de Clio, generado en vivo en ASCII: cada página se dibuja en 3D y se sombrea en cada fotograma.",
+    spec2:"clio · pixel art", cap2:"Clío, la musa de la historia, redibujada en píxeles a partir de un grabado de Hendrick Goltzius, hacia 1592.",
+    clalt:"Clio Reader: Clío, la musa de la historia, sentada junto a un lago rosa al amanecer, en pixel art. Detrás, una señal de tráfico prohíbe las nubes.",
     cl0:"lab · 2026",
-    cl1:"Un lector local-first que guarda lo que lees: resaltados y notas atados a su pasaje exacto, en SQLite en tu equipo y exportables a Markdown, listos para Obsidian. El lector de escritorio corre en Windows y Linux; después viene un plugin de Obsidian y luego Android.",
+    cl1:"Un lector gratuito y de código abierto de EPUB, PDF, CBZ y Markdown que guarda lo que lees: los resaltados y las notas quedan atados a su pasaje exacto, viven en tu dispositivo y se exportan a Markdown, listos para Obsidian. Sin cuenta y sin nube. Corre en Windows y Linux, con una beta temprana para Android; un plugin de Obsidian está en camino.",
     cl2:"<strong>El síntoma.</strong> Quería tener mis notas Zettelkasten en mi bóveda de Obsidian mientras leía. No encontré un lector para Windows que me gustara, y mucho menos uno amable con Obsidian. Mis notas terminaban aisladas y encapsuladas dentro de cada lector de EPUB, y los plugins para leer EPUB dentro de Obsidian nunca me resultaron cómodos.",
-    k6:"estado", k7:"inicio", k8:"landing", clink:"ver clio reader →", tbc:"[por confirmar]", repo:"[enlace cuando sea público]", date:"[fecha]",
+    k6:"estado", k7:"inicio", k8:"landing", clink:"ver clio reader →", date:"agosto de 2026",
     n1:"Trabajo pagado", n2:"Ver los casos →", n3:"O bien", n4:"Traé el stack trace →",
     foot:"hecho a mano con html, css y gsap · sin plantillas", up:"volver arriba ↑",
     _btn:"EN", _aria:"Switch to English"
   };
-  var BASE = { text:{}, html:{} };
+  var BASE = { text:{}, html:{}, alt:{} };
   document.querySelectorAll("[data-i18n]").forEach(function (el) { var k = el.getAttribute("data-i18n"); if (!(k in BASE.text)) BASE.text[k] = el.textContent; });
   document.querySelectorAll("[data-i18n-html]").forEach(function (el) { BASE.html[el.getAttribute("data-i18n-html")] = el.innerHTML; });
+  document.querySelectorAll("[data-i18n-alt]").forEach(function (el) { BASE.alt[el.getAttribute("data-i18n-alt")] = el.alt; });
   var btn = document.getElementById("langBtn");
   function apply(lang) {
     LANG = lang; document.documentElement.setAttribute("lang", lang);
@@ -406,6 +302,8 @@
       var k = el.getAttribute("data-i18n"), v = lang === "es" ? ES[k] : BASE.text[k]; if (v != null) el.textContent = v; });
     document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
       var k = el.getAttribute("data-i18n-html"), v = lang === "es" ? ES[k] : BASE.html[k]; if (v != null) el.innerHTML = v; });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-alt"), v = lang === "es" ? ES[k] : BASE.alt[k]; if (v != null) el.alt = v; });
     btn.textContent = lang === "es" ? ES._btn : "ES";
     btn.setAttribute("aria-label", lang === "es" ? ES._aria : "Cambiar a español");
     try { localStorage.setItem("jh-lang", lang); } catch (e) {}

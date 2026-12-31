@@ -1,0 +1,6 @@
+{%- comment -%} Título de sección con la línea de píxel. Parámetros: id, title, note. {%- endcomment -%}
+<div class="head">
+      <h2 id="{{ include.id }}-title">{{ include.title }}</h2>
+      <span class="divider" aria-hidden="true"></span>
+      <span class="head__note">{{ include.note }}</span>
+    </div>

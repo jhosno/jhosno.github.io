@@ -129,15 +129,12 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .lab__title{ margin:0 0 16px; font-family:var(--display); font-weight:800; font-size:clamp(40px,6vw,84px); line-height:.88; letter-spacing:-.05em; text-transform:uppercase; color:var(--paper); }
 .lab__title a{ text-decoration:none; transition:color .25s; } .lab__title a:hover{ color:var(--acid-hi); }
 .lab .prose{ margin-bottom:26px; }
-.ph{ color:var(--ink); opacity:.7; }
 
 /* Specimen: the violet slab with the live plant */
 .slab{ position:relative; overflow:hidden; isolation:isolate; background:var(--acid); color:var(--hero-ink); border:var(--line) solid var(--hero-ink); aspect-ratio:4/3; max-width:100%; touch-action:manipulation; cursor:crosshair; }
 .slab.has-bug{ cursor:none; }
 .slab::after{ content:""; position:absolute; inset:0; z-index:3; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(26,26,26,.055) 0 1px, transparent 1px 4px); mix-blend-mode:multiply; }
 .slab pre{ position:absolute; left:0; bottom:0; margin:0; white-space:pre; line-height:1; letter-spacing:0; font-family:var(--mono); user-select:none; }
-#bookSlab{ cursor:default; }
-#book{ inset:0; z-index:1; overflow:hidden; font-size:var(--bcell,9px); color:var(--hero-ink); text-shadow:.05em 0 rgba(197,58,157,.55),-.05em 0 rgba(242,240,216,.3); }
 .slab__hint i{ font-style:normal; color:var(--acid-hi); }
 #plant{ z-index:1; font-size:var(--pcell,10px); color:var(--hero-ink); text-shadow:.05em 0 rgba(197,58,157,.55),-.05em 0 rgba(242,240,216,.3); }
 .slab__bug{ position:absolute; left:0; top:0; z-index:4; pointer-events:none; font-family:var(--mono); font-weight:700; font-size:16px; line-height:1; white-space:pre; color:var(--hero-ink);
@@ -157,15 +154,10 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .code pre{ margin:0; padding:15px 16px; overflow-x:auto; font-family:var(--mono); font-size:12px; line-height:1.62; color:var(--ink-hi); }
 .code b{ color:var(--acid-hi); font-weight:400; } .code u{ color:var(--paper); text-decoration:none; } .code i{ color:#a8508f; font-style:normal; }
 
-/* Clio placeholder visual */
-.clio-vis{ position:relative; aspect-ratio:4/3; max-width:100%; border:var(--line) solid var(--ink-dim); background:var(--bg); overflow:hidden; }
-.clio-vis i{ position:absolute; inset:0; background:
-  repeating-linear-gradient(0deg, var(--ink-dim) 0 1.5px, transparent 1.5px 22px) 14% 18%/38% 64% no-repeat,
-  repeating-linear-gradient(0deg, var(--ink-dim) 0 1.5px, transparent 1.5px 22px) 58% 18%/30% 64% no-repeat,
-  linear-gradient(var(--acid-hi), var(--acid-hi)) 14% 86%/22% 4px no-repeat,
-  linear-gradient(90deg, transparent 49.6%, var(--ink-dim) 49.6% 50.4%, transparent 50.4%),
-  var(--bg); }
-.clio-vis span{ position:absolute; right:12px; bottom:10px; font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); opacity:.75; }
+/* Clio: a still pixel-art scene in the slab, linked to its landing */
+.slab--pic{ display:block; cursor:pointer; }
+.slab--pic::after{ content:none; }
+.slab--pic img{ display:block; width:100%; height:100%; object-fit:cover; }
 .cap{ font-family:var(--mono); font-size:10px; letter-spacing:.08em; line-height:1.5; text-transform:uppercase; color:var(--acid-hi); border-top:var(--line) solid var(--ink-dim); padding-top:9px; margin-top:10px; }
 
 /* Next + footer */
