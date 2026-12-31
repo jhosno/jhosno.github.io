@@ -102,7 +102,7 @@
   es:
     title: Creatienda
     what: producto · SaaS multi-tenant
-    desc: SaaS multi-tenant de comercio electrónico para comerciantes de Chile. Fui el contribuidor principal, en un núcleo de dos personas.
+    desc: SaaS multi-tenant de comercio electrónico para comerciantes de Chile. Fui la contribuidora principal, en un núcleo de dos personas.
     log:
       - k: síntoma
         v: 'Los peores fallos no dejaban rastro: el panel decía «conectado» y no se enviaba nada.'

@@ -11,7 +11,7 @@ alternates:
   es: /es/cases/creatienda/
 facts:
   what: SaaS multi-tenant de comercio electrónico para comerciantes de Chile
-  role: Contribuidor principal, en un núcleo de dos personas
+  role: Contribuidora principal, en un núcleo de dos personas
   stack: Laravel · Livewire · React · MySQL · Redis
   period: 2024 — 2026
   outcome: 117 versiones entre mayo y octubre de 2026
@@ -27,7 +27,7 @@ Creatienda permite que un comerciante abra y administre su tienda en línea. Cad
 
 Entré en mayo de 2024, sobre código que otra persona había empezado un año antes. No había ventana para detenerlo: bajar el sistema baja todas las tiendas a la vez.
 
-En octubre de 2026, cerca del 79 % de los commits del repositorio eran míos. Nunca fue trabajo en solitario: compartí el núcleo con otro desarrollador, y nos repartimos las pruebas casi a la mitad.
+En octubre de 2026, cerca del 79 % de los commits del repositorio eran míos. Nunca fue trabajo en solitario: compartí el núcleo con otra persona, y nos repartimos las pruebas casi a la mitad.
 
 ---
 
