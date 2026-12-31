@@ -247,7 +247,7 @@
     })(t0);
   }
 
-  /* Clio specimen: the same ASCII book as the Clio landing, in its own scope */
+  /* Clio specimen: an open book in ASCII */
   (function () {
   /* ============================================================
      THE BOOK — a 3D open book rasterized to ASCII each frame.
@@ -387,7 +387,7 @@
     exc:"extracto",
     d3:"Primero se da forma, después atrapa. Y cuando entrás al sitio tu cursor es un bicho, <em>\\#/</em>, y la planta te espera a vos en vez de a su propia mosca. El espécimen de esta página corre la misma geometría y los mismos tiempos.",
     k1:"estados", k2:"mordida", k3:"reapertura", k3v:"2.4 s · power2.inOut · tras 0.7 s", k4:"rampa", k5:"vive en", trap:"cepo de contacto ↗",
-    spec2:"clio · vivo", cap2:"El libro de la landing de Clio, generado en vivo en ASCII: cada página se dibuja en 3D y se sombrea en cada fotograma.",
+    spec2:"clio · vivo", cap2:"Un libro abierto para Clio, generado en vivo en ASCII: cada página se dibuja en 3D y se sombrea en cada fotograma.",
     cl0:"lab · 2026",
     cl1:"Un lector local-first que guarda lo que lees: resaltados y notas atados a su pasaje exacto, en SQLite en tu equipo y exportables a Markdown, listos para Obsidian. El lector de escritorio corre en Windows y Linux; después viene un plugin de Obsidian y luego Android.",
     cl2:"<strong>El síntoma.</strong> Quería tener mis notas Zettelkasten en mi bóveda de Obsidian mientras leía. No encontré un lector para Windows que me gustara, y mucho menos uno amable con Obsidian. Mis notas terminaban aisladas y encapsuladas dentro de cada lector de EPUB, y los plugins para leer EPUB dentro de Obsidian nunca me resultaron cómodos.",

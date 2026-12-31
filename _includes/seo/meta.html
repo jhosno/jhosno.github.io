@@ -14,5 +14,5 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 {%- endif %}
 <meta name="author" content="{{ seo.person.name }}" />
-<meta name="theme-color" content="{{ seo.theme_color }}" />
+<meta name="theme-color" content="{{ page.theme_color | default: seo.theme_color }}" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="{{ '/llms.txt' | absolute_url }}" />
