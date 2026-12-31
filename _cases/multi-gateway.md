@@ -53,7 +53,7 @@ $gateway->charge($order);
 Illustrative, not production code.
 {:.cap}
 
-Around that shape came what makes payments hard for real: refunds, the reasons a card is rejected, and the codes each provider uses to say so.
+Around that shape came what makes payments hard for real: refunds, the cart that has to come back when a payment is cancelled, the reasons a card is rejected, and the codes each provider uses to say so.
 
 ---
 

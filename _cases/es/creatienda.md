@@ -41,6 +41,10 @@ Los problemas más difíciles no lanzaban errores.
 
 ---
 
+### Primero la tienda, luego todo lo que hay detrás
+
+En 2024 el trabajo fue lo que ve quien compra: temas, catálogo, carrito, checkout y los primeros proveedores de pago. En 2025 pasó a lo que necesita una tienda para operar: cotización de envíos, dominios propios, planes y métricas de la plataforma. Solo entonces, con decenas de tiendas en producción, llegó la parte que nadie ve, y en 2026 los canales externos.
+
 ### Los ajustes por defecto viajan como migraciones
 
 Antes eran seeders, que solo corren el día en que nace una base de datos. Como migraciones llegan a todas las tiendas que aún esperan dueño, y nunca pisan lo que un comerciante ya editó.

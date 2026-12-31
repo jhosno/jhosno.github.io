@@ -40,6 +40,10 @@ The hardest problems did not throw errors.
 
 ---
 
+### The storefront first, then everything behind it
+
+In 2024 the work was what a shopper sees: themes, catalog, cart, checkout and the first payment providers. In 2025 it moved to running a store: shipping quotes, custom domains, plans and platform metrics. Only then, with dozens of stores in production, came the part nobody sees, and in 2026 the outside channels.
+
 ### Default settings travel as migrations
 
 They used to be seeders, which only run on the day a database is born. As migrations they reach every store still waiting to be claimed, and they never overwrite what a merchant has edited.

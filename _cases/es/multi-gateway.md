@@ -54,7 +54,7 @@ $gateway->charge($order);
 Ilustrativo, no es código de producción.
 {:.cap}
 
-Alrededor de esa forma vino lo que hace difíciles los pagos de verdad: los reembolsos, los motivos por los que se rechaza una tarjeta y los códigos con que cada proveedor lo dice.
+Alrededor de esa forma vino lo que hace difíciles los pagos de verdad: los reembolsos, el carrito que tiene que volver cuando se cancela un pago, los motivos por los que se rechaza una tarjeta y los códigos con que cada proveedor lo dice.
 
 ---
 
