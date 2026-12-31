@@ -138,7 +138,7 @@
 - pattern: p1
   i18n: c2
   title: Creatienda
-  idx: "product · laravel · 2024 — now"
+  idx: "product · laravel · 2024 — 2026"
   desc: "Multi-tenant e-commerce SaaS for LATAM small businesses. Critical modules in production, many stores on one codebase."
   log:
     - dt: lSym

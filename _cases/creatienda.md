@@ -11,7 +11,7 @@ facts:
   what: Multi-tenant e-commerce SaaS for merchants in Chile
   role: Lead contributor, in a core team of two
   stack: Laravel · Livewire · React · MySQL · Redis
-  period: May 2024 — now
+  period: 2024 — 2026
   outcome: 117 releases between May and October 2026
 shots:
   - src: /assets/images/works/creatienda-editor.png
@@ -25,7 +25,7 @@ Creatienda lets a merchant open and run an online store. Each store lives in its
 
 I joined in May 2024, on code someone else had started a year before. There was no window to stop it: taking the system down takes down every store at once.
 
-Since then, about 79 % of the repository's commits are mine. It was never solo work: I share the core with another developer, and we split the tests almost evenly.
+By October 2026, about 79 % of the repository's commits were mine. It was never solo work: I shared the core with another developer, and we split the tests almost evenly.
 
 ---
 
