@@ -332,6 +332,13 @@ export class Plant {
   clear() {
     this.M.fill(0);
   }
+  /* Vacía un rectángulo de lo ya dibujado. */
+  hole(x, y, w, h) {
+    for (let r = Math.ceil(y / this.ch); r < (y + h) / this.ch; r++) {
+      const i = r * this.pc;
+      this.M.fill(0, i + Math.ceil(x / this.cw), i + Math.ceil((x + w) / this.cw));
+    }
+  }
 }
 
 /* ---------- Macetas: plantas sueltas, una por <canvas data-pot> ---------- */
@@ -436,6 +443,49 @@ export class Pot extends Plant {
         const x = Math.cos(a) * 9 * q;
         this.disc(cx + x * u, page(x, -5.4) - Math.sin(a) * 3.6 * u * q, u * 0.36, 0.9, 3, 0);
       }
+  }
+
+  /* El mini juego: un brote cuya flor es una consola de mano. En la pantalla, un bicho salta. */
+  game(t) {
+    this.soil(t, 5);
+    const u = this.u,
+      s = Math.sin(t * 0.5) * 0.6,
+      cx = this.W / 2 + (1 + s) * u,
+      cy = this.floor - 21 * u,
+      dot = (x, y, r, m, k) => this.disc(cx + x * u, cy + y * u, u * r, m, k, 0);
+    this.stem(0, 0, [-3, 5, 4, 10], 1 + s, 16, 0.9);
+    for (const sg of [-1, 1])
+      for (let i = 0; i <= 16; i++) {
+        const q = i / 16;
+        this.disc(
+          this.W / 2 + sg * q * 5.6 * u,
+          this.floor - (5 + Math.sin(q * 2.4) * 3) * u,
+          u * (1.1 * Math.sin(q * Math.PI) + 0.25),
+          0.8,
+          1,
+          q
+        );
+      }
+    for (let x = -10; x <= 10; x += 0.4) for (let y = -4.6; y <= 4.6; y += 0.6) dot(x, y, 0.45, 0.24, 1);
+    for (let x = -10; x <= 10; x += 0.25) for (const y of [-5.2, 5.2]) dot(x, y, 0.5, 0.95, 3);
+    for (let y = -5.2; y <= 5.2; y += 0.3) for (const x of [-10.4, 10.4]) dot(x, y, 0.45, 0.95, 3);
+    /* pantalla: se apaga el fondo y pasan el suelo y los obstáculos */
+    this.hole(cx - 5 * u, cy - 3.8 * u, 10 * u, 7.6 * u);
+    const run = STILL.matches ? 0.2 : t * 0.45,
+      hop = Math.max(0, Math.sin(run * Math.PI * 2)) * 3;
+    for (let x = -4.4; x <= 4.4; x += 0.3) dot(x, 2.9, 0.35, 0.7, 6);
+    for (const o of [0, 1]) {
+      const x = 4.4 - ((run + o) % 2) * 5.4;
+      if (x > -4.4) for (let y = 1; y <= 2.6; y += 0.4) dot(x, y, 0.45, 0.85, 1);
+    }
+    for (let y = 0; y <= 1; y += 0.5) for (let x = -0.6; x <= 0.6; x += 0.4) dot(-1.6 + x, 1.6 + y * 0.8 - hop, 0.42, 0.99, 4);
+    /* cruceta y dos botones */
+    for (let q = -1.3; q <= 1.3; q += 0.3) {
+      dot(-7.7 + q, 0, 0.42, 0.95, 3);
+      dot(-7.7, q, 0.42, 0.95, 3);
+    }
+    dot(7, 1, 0.85, 0.99, 4);
+    dot(8.6, -1, 0.85, 0.99, 4);
   }
 
   sprout(t) {

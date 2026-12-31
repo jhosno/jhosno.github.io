@@ -46,13 +46,13 @@ en:
     room: there is room for yours →
   labs:
     title: Labs
-    sub: ASCII experiments and open-source tools
+    sub: ASCII experiments, open-source tools and a mini game
     text: A place to explore, break, imagine and make, just to see what comes out. This is what is growing, and how far along it is.
     all: see all labs →
     beds:
       - { pot: dionaea, name: Dionaea, url: "/labs/#dionaea", what: "State machine in ASCII. It lives in the hero, the 404 and the contact trap.", state: live, alt: A grown Venus flytrap that opens and closes }
       - { pot: clio, name: Clio Reader, url: /labs/clio/, what: "A free, open-source reader for EPUB, PDF, CBZ and Markdown. Your books and notes stay on your device.", state: public beta, alt: A plant whose flower is an open book }
-      - { pot: sprout, name: Next lab, what: Already out of the ground., state: sprouting · 2027, alt: A small sprout with a closed bud }
+      - { pot: game, name: Mini game, what: "A small retro game, made with GB Studio.", state: next lab · sprouting · 2027, alt: "A plant whose flower is a handheld console; on its screen, a bug jumps" }
       - { pot: seed, name: And another, what: Still under the grass., state: planted · 2027, alt: A seed under the ground }
   contact:
     title: The cursor was never an arrow. It is the problem you brought in.
@@ -142,13 +142,13 @@ es:
     room: hay lugar para el tuyo →
   labs:
     title: Labs
-    sub: Experimentos en ASCII y herramientas de código abierto
+    sub: Experimentos en ASCII, herramientas de código abierto y un mini juego
     text: Un lugar para explorar, romper, imaginar y hacer, solo para ver qué sale. Esto es lo que está creciendo, y qué tan avanzado va.
     all: ver todos los labs →
     beds:
       - { pot: dionaea, name: Dionaea, url: "/es/labs/#dionaea", what: "Máquina de estados en ASCII. Vive en la portada, en la 404 y en el cepo de contacto.", state: en vivo, alt: Una dionea adulta que se abre y se cierra }
       - { pot: clio, name: Clio Reader, url: /es/labs/clio/, what: "Un lector gratuito y de código abierto de EPUB, PDF, CBZ y Markdown. Tus libros y notas se quedan en tu dispositivo.", state: beta pública, alt: Una planta cuya flor es un libro abierto }
-      - { pot: sprout, name: El próximo lab, what: Ya salió de la tierra., state: brotando · 2027, alt: Un brote pequeño con el capullo cerrado }
+      - { pot: game, name: Mini juego, what: "Un juego retro pequeño, hecho con GB Studio.", state: próximo lab · brotando · 2027, alt: "Una planta cuya flor es una consola de mano; en la pantalla salta un bicho" }
       - { pot: seed, name: Y otro más, what: Todavía bajo la grama., state: sembrado · 2027, alt: Una semilla bajo la tierra }
   contact:
     title: El cursor nunca fue una flecha. Es el problema que trajiste.

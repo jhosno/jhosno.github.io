@@ -19,7 +19,7 @@ sitemap: false
 
 - [Portfolio]({{ '/' | absolute_url }}): selected work, about and contact. Spanish: {{ '/es/' | absolute_url }}
 - [Services]({{ '/services/' | absolute_url }}): websites for local businesses — the redesign comes first, then the price. Spanish: {{ '/es/services/' | absolute_url }}
-- [Labs]({{ '/labs/' | absolute_url }}): experiments — explore, break, imagine, make. Spanish: {{ '/es/labs/' | absolute_url }}
+- [Labs]({{ '/labs/' | absolute_url }}): experiments — explore, break, imagine, make. Next: a retro mini game made with GB Studio (2027). Spanish: {{ '/es/labs/' | absolute_url }}
 - [Clio Reader]({{ '/labs/clio/' | absolute_url }}): free, open-source (MIT) EPUB, PDF, Markdown and CBZ reader for Windows, Linux and Android (beta); highlights, notes, search inside the book, local library, works offline, Markdown export for Obsidian. Spanish: {{ '/es/labs/clio/' | absolute_url }}
 
 ## Case studies
