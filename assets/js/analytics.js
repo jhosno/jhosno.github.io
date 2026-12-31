@@ -4,7 +4,7 @@
  * Loaded only in production, next to gtag (_includes/seo/analytics.html).
  * A click on any [data-ga-event] element sends that event; every other
  * data-ga-* attribute becomes a parameter (data-ga-plan-id → plan_id).
- * site_language is always added, since /services/ switches language in place.
+ * site_language is always added; plan names stay in English in both languages.
  */
 (function () {
   "use strict";

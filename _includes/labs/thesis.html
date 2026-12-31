@@ -1,0 +1,32 @@
+<!-- La tesis -->
+<section class="wrap idea" id="tesis">
+  <h2 class="title">{{ i.title }} <span>{{ i.sub }}</span></h2>
+  <p class="about__title idea__phrase">{{ i.phrase }}</p>
+  <div class="halves">
+    {%- for h in i.halves %}
+    {%- assign key = h.state %}
+    <div class="half">
+      <p class="half__state">{{ t.states[key] }}</p>
+      <h3>{{ h.verb }}</h3>
+      {% include terra/facts.html rows=h.rows %}
+    </div>
+    {%- endfor %}
+  </div>
+  <p class="text idea__join">{{ i.join }}</p>
+  <div class="idea__two">
+    <div class="prose">
+      <h3>{{ i.why }}</h3>
+      <p>{{ i.why_text }}</p>
+      <ul>
+        {%- for r in i.trio %}
+        <li><b>{{ r[0] }}.</b> {{ r[1] }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div class="prose">
+      <h3>{{ i.stays }}</h3>
+      {% include terra/facts.html rows=i.four %}
+      <p class="idea__credit">{{ i.credit }}</p>
+    </div>
+  </div>
+</section>

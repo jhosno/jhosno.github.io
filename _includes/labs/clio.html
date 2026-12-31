@@ -1,0 +1,17 @@
+<!-- Clio Reader -->
+<article class="wrap lab" id="clio">
+  <figure class="lab__vis">
+    <a href="{{ k.url }}"><img src="{{ '/assets/images/clio/clio-scene.webp' | relative_url }}" alt="{{ k.alt }}" width="1536" height="1152" loading="lazy" decoding="async" /></a>
+    <figcaption>{{ k.caption }}</figcaption>
+  </figure>
+  <div>
+    <h2 class="title"><a href="{{ k.url }}">Clio Reader</a> <span>{{ k.kind }}</span></h2>
+    <div class="prose">
+      {%- for p in k.text %}
+      <p>{{ p }}</p>
+      {%- endfor %}
+    </div>
+    {% include terra/facts.html rows=k.facts %}
+    <p class="links lab__links"><a href="{{ k.url }}">{{ k.go }}</a> <a href="https://github.com/jhosnodev/clio_reader" target="_blank" rel="noopener">{{ k.repo }}</a></p>
+  </div>
+</article>

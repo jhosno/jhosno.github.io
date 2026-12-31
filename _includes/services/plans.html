@@ -1,0 +1,41 @@
+<!-- Planes -->
+<section class="box" id="plans">
+  <h2>{{ s.plans_title }}</h2>
+  <p class="sub">{{ s.ready }}</p>
+  <div class="plans">
+    {%- for p in s.plans %}
+    <article class="card plan">
+      <h3 id="plan-{{ p.id }}">{{ p.name }}</h3>
+      <p class="plan__price">${{ p.price | replace: "–", "<wbr>–" }}</p>
+      <p class="plan__once">{{ s.once }} · {{ s.pages }}: {{ p.pages }}</p>
+      <ul class="ticks">
+        {%- for f in p.features %}
+        <li>{{ f }}</li>
+        {%- endfor %}
+      </ul>
+      {%- if p.excludes %}
+      <p class="plan__not">{{ p.excludes }}</p>
+      {%- endif %}
+      <a class="btn btn--line" href="#talk" aria-describedby="plan-{{ p.id }}" data-ga-event="select_plan" data-ga-plan-id="{{ p.id }}" data-ga-plan-name="{{ site.data.services.en.plans[forloop.index0].name }}">{{ s.pick }}</a>
+    </article>
+    {%- endfor %}
+  </div>
+  <div class="two">
+    <div>
+      <h3>{{ s.inc_title }}</h3>
+      <ul class="ticks">
+        {%- for i in s.included %}
+        <li>{{ i }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3>{{ s.steps_title }}</h3>
+      <ol class="steps">
+        {%- for i in s.steps %}
+        <li><span>{{ i }}</span></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>

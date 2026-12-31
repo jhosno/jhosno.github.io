@@ -1,9 +1,9 @@
 # SEO / GEO — datos de entidad que usan los includes de _includes/seo/.
 # Edita aquí quién eres; todas las páginas lo heredan (meta, Open Graph y JSON-LD).
 
-og_image: /img/og.png          # 1200×630 por defecto para og:image / twitter:image
+og_image: /assets/images/og-terrario.png   # 1200×630 por defecto para og:image / twitter:image
 og_image_alt: "jhosno — full-stack developer and web designer"
-theme_color: "#1a1a1a"
+theme_color: "#090c08"
 
 person:
   name: "Jhosno Hernández"
