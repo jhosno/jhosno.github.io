@@ -20,7 +20,7 @@ sitemap: false
 - [Portfolio]({{ '/' | absolute_url }}): selected work, about and contact.
 - [Services]({{ '/services/' | absolute_url }}): websites for local businesses — the redesign comes first, then the price.
 - [Labs]({{ '/labs/' | absolute_url }}): experiments — explore, break, imagine, make.
-- [Clio Reader]({{ '/labs/clio/' | absolute_url }}): desktop reader for Windows and Linux; highlights, notes, local library, Markdown export for Obsidian.
+- [Clio Reader]({{ '/labs/clio/' | absolute_url }}): reader for Windows, Linux and Android (beta); highlights, notes, search inside the book, local library, notes written to an Obsidian vault as Markdown.
 
 ## Case studies
 {% for c in site.cases %}

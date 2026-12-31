@@ -2,9 +2,9 @@
 layout: null
 permalink: /labs/clio/
 seo_title: "Clio Reader — a reader that keeps what you read · jhosno labs"
-description: "Clio Reader: highlight, take notes and find them again. Your library stays on your computer. For Windows and Linux."
+description: "Clio Reader: highlight, take notes and find them again. Your library stays on your device. For Windows, Linux and Android (beta)."
 og_title: "Clio Reader — everything you read, kept"
-og_description: "Highlight, take notes and find them again. Your library stays on your computer. For Windows and Linux."
+og_description: "Highlight, take notes and find them again. Your library stays on your device. For Windows, Linux and Android (beta)."
 breadcrumbs:
   - name: Labs
     url: /labs/
@@ -15,11 +15,11 @@ schema_extra:
   "@id": "$site/labs/clio/#app"
   name: Clio Reader
   url: "$site/labs/clio/"
-  description: "A desktop reader that keeps what you read: highlight, take notes and find them again. Local library, no account, works offline. Markdown export ready for Obsidian."
+  description: "A reader that keeps what you read: highlight, take notes and find them again. Local library, no account, works offline. Notes sync to your Obsidian vault as Markdown."
   applicationCategory: ProductivityApplication
-  operatingSystem: "Windows, Linux"
+  operatingSystem: "Windows, Linux, Android"
   fileFormat: [application/epub+zip, application/pdf, text/markdown, application/vnd.comicbook+zip]
-  featureList: [Highlights and notes, Local library, Works offline, No account required, Markdown export for Obsidian]
+  featureList: [Highlights and notes, Notes for the whole book, Search inside the book, Local library, Works offline, No account required, Markdown export to Obsidian, English and Spanish]
   author: { "@id": "$site/#person" }
   creator: { "@id": "$site/#person" }
   mainEntityOfPage: { "@id": "$site/labs/clio/#webpage" }
@@ -54,13 +54,13 @@ schema_extra:
     </nav>
     <div class="aside">
       <button class="lang" id="langBtn" type="button" aria-label="Cambiar a español">ES</button>
-      <span class="live"><i></i><span data-i18n="livel">windows · linux</span></span>
+      <span class="live"><i></i><span data-i18n="livel">windows · linux · android</span></span>
     </div>
   </div>
   <div class="strip mono" aria-hidden="true">
     <div class="strip__track">
-      <span>no account <em>✳</em></span><span>works offline <em>✳</em></span><span>epub · pdf · markdown · cbz <em>✳</em></span><span>markdown export, ready for obsidian <em>✳</em></span><span>windows · linux <em>✳</em></span><span>obsidian plugin in the works <em>✳</em></span>
-      <span>no account <em>✳</em></span><span>works offline <em>✳</em></span><span>epub · pdf · markdown · cbz <em>✳</em></span><span>markdown export, ready for obsidian <em>✳</em></span><span>windows · linux <em>✳</em></span><span>obsidian plugin in the works <em>✳</em></span>
+      <span>no account <em>✳</em></span><span>works offline <em>✳</em></span><span>epub · pdf · markdown · cbz <em>✳</em></span><span>search inside the book <em>✳</em></span><span>notes straight to your obsidian vault <em>✳</em></span><span>windows · linux <em>✳</em></span><span>android beta <em>✳</em></span><span>english · español <em>✳</em></span>
+      <span>no account <em>✳</em></span><span>works offline <em>✳</em></span><span>epub · pdf · markdown · cbz <em>✳</em></span><span>search inside the book <em>✳</em></span><span>notes straight to your obsidian vault <em>✳</em></span><span>windows · linux <em>✳</em></span><span>android beta <em>✳</em></span><span>english · español <em>✳</em></span>
     </div>
   </div>
   <div class="rail"><i id="progress"></i></div>
@@ -74,10 +74,10 @@ schema_extra:
         <h1 class="h1"><span data-i18n="h1a">Everything you read.</span> <span class="g" id="glitch" data-text="Kept.">Kept.</span></h1>
         <p class="lead" data-i18n="lead">Highlight what matters, write down what it made you think, and find it again months later. Clio keeps your library and your notes on your computer, in files you own.</p>
         <div class="ctas">
-          <a class="btn" href="#get"><span aria-hidden="true">↓</span><span data-i18n="cta1">download for windows &amp; linux</span></a>
+          <a class="btn" href="#get"><span aria-hidden="true">↓</span><span data-i18n="cta1">download for windows, linux &amp; android</span></a>
           <a class="btn btn--ghost" href="#next"><span data-i18n="cta2">what is coming</span><span aria-hidden="true">→</span></a>
         </div>
-        <div class="tagrow" aria-label="Available on"><span class="on">windows</span><span class="on">linux</span><span>epub</span><span>pdf</span><span>markdown</span><span>cbz</span></div>
+        <div class="tagrow" aria-label="Available on"><span class="on">windows</span><span class="on">linux</span><span class="on">android β</span><span>epub</span><span>pdf</span><span>markdown</span><span>cbz</span></div>
       </div>
       <div class="stage" role="img" aria-label="An open book drawn in ASCII characters, its pages slowly turning.">
         <pre id="book" aria-hidden="true"></pre>
@@ -87,7 +87,7 @@ schema_extra:
     </div>
   </section>
   <div class="meta gut mono">
-    <span data-i18n="metal"># clio reader / available for windows &amp; linux</span>
+    <span data-i18n="metal"># clio reader v0.1.6 / windows · linux · android beta</span>
     <span data-i18n-html="metar">obsidian plugin <em>in the works</em></span>
   </div>
 
@@ -98,8 +98,8 @@ schema_extra:
       <p class="statement" data-i18n-html="st1">You mark a great passage today. Months later, <em>it is still one click away.</em></p>
       <dl class="benefits">
         <div><dt data-i18n="bk1">never lose a note</dt><dd><strong data-i18n="bt1">Every note knows where it came from</strong><span data-i18n="bd1">Highlights and notes stay tied to their exact passage, so you can always go back to the page.</span></dd></div>
-        <div><dt data-i18n="bk2">yours</dt><dd><strong data-i18n="bt2">No account. No cloud.</strong><span data-i18n="bd2">Your library and everything you write live on your computer, and it works offline.</span></dd></div>
-        <div><dt data-i18n="bk3">portable</dt><dd><strong data-i18n="bt3">Ready for Obsidian</strong><span data-i18n="bd3">Your notes export as plain Markdown files that drop straight into an Obsidian vault, or open in any editor.</span></dd></div>
+        <div><dt data-i18n="bk2">yours</dt><dd><strong data-i18n="bt2">No account. No cloud.</strong><span data-i18n="bd2">Your library and everything you write live on your device, and it works offline.</span></dd></div>
+        <div><dt data-i18n="bk3">portable</dt><dd><strong data-i18n="bt3">Straight to Obsidian</strong><span data-i18n="bd3">Point Clio at your vault and every book gets its own Markdown file, kept up to date as you read. Plain files that open in any editor.</span></dd></div>
         <div><dt data-i18n="bk4">one library</dt><dd><strong data-i18n="bt4">Reads what you already have</strong><span data-i18n="bd4">Books, papers, notes and comics: EPUB, PDF, Markdown and CBZ in one place.</span></dd></div>
       </dl>
     </div>
@@ -124,10 +124,10 @@ schema_extra:
       <p class="statement" data-i18n-html="st2">Install it, add your books, start reading. <em>That is the whole setup.</em></p>
       <ol class="loop">
         <li><b data-i18n="l1">Import</b><span data-i18n="l1d">Drop in your EPUB, PDF, Markdown and CBZ files.</span></li>
-        <li><b data-i18n="l2">Read</b><span data-i18n="l2d">A quiet page with nothing in the way.</span></li>
-        <li><b data-i18n="l3">Highlight</b><span data-i18n="l3d">Mark a passage and write down what it made you think.</span></li>
-        <li><b data-i18n="l4">Come back</b><span data-i18n="l4d">Every note opens the book right where you left it.</span></li>
-        <li><b data-i18n="l5">Export</b><span data-i18n="l5d">Your notes as Markdown files, ready for Obsidian.</span></li>
+        <li><b data-i18n="l2">Read</b><span data-i18n="l2d">A quiet page with nothing in the way. Chapters flow on, and the keyboard is enough.</span></li>
+        <li><b data-i18n="l3">Highlight</b><span data-i18n="l3d">Mark a passage and write down what it made you think, or keep a note for the whole book.</span></li>
+        <li><b data-i18n="l4">Come back</b><span data-i18n="l4d">Search the book, or open any note right where you left it.</span></li>
+        <li><b data-i18n="l5">Export</b><span data-i18n="l5d">Your notes as Markdown files, written to your Obsidian vault.</span></li>
       </ol>
     </div>
 
@@ -165,31 +165,32 @@ schema_extra:
 Alice wants pictures and conversations.
 Fair.</pre>
         </div>
-        <p class="cap" data-i18n="cap2">A note exported to Markdown, ready to drop into an Obsidian vault. A plain file you keep forever.</p>
+        <p class="cap" data-i18n="cap2">A note exported to Markdown, written straight into your Obsidian vault. A plain file you keep forever.</p>
       </div>
     </div>
   </section>
 
   <!-- 04 NEXT -->
-  <div class="band band--acid gut"><span data-i18n="bn1">today</span><i class="dot">→</i><span data-i18n="bn2">next</span><i class="dot">→</i><span data-i18n="bn3">later</span></div>
+  <div class="band band--acid gut"><span data-i18n="bn1">today</span><i class="dot">→</i><span data-i18n="bn2">beta</span><i class="dot">→</i><span data-i18n="bn3">next</span></div>
   <section class="sec gut" id="next" aria-labelledby="nextHead">
     <h2 class="sechead" id="nextHead"><span data-i18n="s3a">04 — what is here, what is next</span><span data-i18n="s3b">said plainly</span></h2>
     <div class="stages">
       <article class="st">
         <div class="st__top"><span data-i18n="t1n">today</span><span class="chip chip--now"><i></i><span data-i18n="avail">available</span></span></div>
         <h3>Desktop<small>windows · linux</small></h3>
-        <p data-i18n="t1p">The reader itself: your library, highlights and notes, and export to Markdown, ready for Obsidian.</p>
+        <p data-i18n="t1p">The reader itself: your library, highlights and notes, search inside the book, and your notes written to your Obsidian vault.</p>
         <a class="btn" href="#get" style="align-self:flex-start;margin-top:auto" data-i18n="dl">download ↓</a>
       </article>
       <article class="st">
-        <div class="st__top"><span data-i18n="t2n">next</span><span class="chip chip--next"><i></i><span data-i18n="soon">in the works</span></span></div>
-        <h3>Obsidian<small data-i18n="t2s">plugin</small></h3>
-        <p data-i18n="t2p">Bring your highlights and notes into your Obsidian vault, with links that open the passage back in Clio.</p>
+        <div class="st__top"><span data-i18n="t3n">beta</span><span class="chip chip--next"><i></i><span data-i18n="tryit">try it</span></span></div>
+        <h3>Android</h3>
+        <p data-i18n="t3p">Read, highlight and take notes on your phone, with the same features as desktop. An early build, installed as an APK.</p>
+        <a class="btn btn--ghost" href="#get" style="align-self:flex-start;margin-top:auto" data-i18n="dl">download ↓</a>
       </article>
       <article class="st later">
-        <div class="st__top"><span data-i18n="t3n">later</span><span class="chip chip--later"><i></i><span data-i18n="plan">planned</span></span></div>
-        <h3>Android</h3>
-        <p data-i18n="t3p">Keep reading and taking notes on your phone, with the same library.</p>
+        <div class="st__top"><span data-i18n="t2n">next</span><span class="chip chip--later"><i></i><span data-i18n="soon">in the works</span></span></div>
+        <h3>Obsidian<small data-i18n="t2s">plugin</small></h3>
+        <p data-i18n="t2p">Clio already writes your notes into the vault. The plugin will let each note open its passage back in Clio.</p>
       </article>
     </div>
     <p class="rule"><small data-i18n="rk">a promise</small><span data-i18n="rt">Whatever comes next, your library stays on your devices, in files you own.</span></p>
@@ -202,12 +203,13 @@ Fair.</pre>
       <h3 class="big"><span data-i18n="b1">Your library.</span><em data-i18n="b2">Your files.</em></h3>
       <div>
         <ul class="os">
-          <li><div><b>Windows</b><small class="ph" data-i18n="obs">Ready to install</small></div><a class="btn" href="https://github.com/jhosnodev/clio_reader/releases/latest" data-asset="exe" data-i18n="dl">download ↓</a></li>
-          <li><div><b>Linux</b><small class="ph" data-i18n="obs">Ready to install</small></div><a class="btn" href="https://github.com/jhosnodev/clio_reader/releases/latest" data-asset="deb" data-i18n="dl">download ↓</a></li>
+          <li><div><b>Windows</b><small class="ph" data-i18n="rdy">installer · .exe</small></div><a class="btn" href="https://github.com/jhosnodev/clio_reader/releases/latest" data-asset="exe" data-i18n="dl">download ↓</a></li>
+          <li><div><b>Linux</b><small class="ph" data-i18n="deb">debian · ubuntu · .deb</small></div><a class="btn" href="https://github.com/jhosnodev/clio_reader/releases/latest" data-asset="deb" data-i18n="dl">download ↓</a></li>
+          <li><div><b>Linux</b><small class="ph" data-i18n="aimg">any distro · appimage</small></div><a class="btn" href="https://github.com/jhosnodev/clio_reader/releases/latest" data-asset="appimage" data-i18n="dl">download ↓</a></li>
+          <li><div><b>Android</b><small class="ph" data-i18n="apk">beta · .apk</small></div><a class="btn btn--ghost" href="https://github.com/jhosnodev/clio_reader/releases/latest" data-asset="apk" data-i18n="dl">download ↓</a></li>
           <li class="off"><div><b data-i18n="obp">Obsidian plugin</b><small data-i18n="obs">in the works</small></div><span class="chip chip--next"><i></i><span data-i18n="next">next</span></span></li>
-          <li class="off"><div><b>Android</b><small data-i18n="ans">planned</small></div><span class="chip chip--later"><i></i><span data-i18n="later">later</span></span></li>
         </ul>
-        <div class="repo"><span data-i18n="src">source code</span><span class="ph" data-i18n="repo">[repository and license when public]</span></div>
+        <div class="repo"><span data-i18n="src">source code</span><a href="https://github.com/jhosnodev/clio_reader">github.com/jhosnodev/clio_reader</a></div>
       </div>
     </div>
   </section>

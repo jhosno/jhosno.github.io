@@ -3,7 +3,9 @@
   var API = "https://api.github.com/repos/jhosnodev/clio_reader/releases/latest";
   var PATTERNS = {
     exe: /Setup.*\.exe$/i,
-    deb: /_amd64\.deb$/i
+    deb: /_amd64\.deb$/i,
+    appimage: /\.AppImage$/i,
+    apk: /\.apk$/i
   };
   var links = document.querySelectorAll("a[data-asset]");
   if (!links.length || !window.fetch) return;
