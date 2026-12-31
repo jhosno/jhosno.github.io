@@ -1,4 +1,4 @@
-/* CLIO.JS — /labs/clio/: rotating word, rail, nav, ASCII book, EN/ES toggle. */
+/* CLIO.JS — /labs/clio/ and /es/labs/clio/: rotating word, rail, nav, ASCII book, EN/ES link. */
 (function () {
   "use strict";
   var REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -44,7 +44,7 @@
       if (!e.isIntersecting) return;
       links.forEach(function (a) { if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     }); }, { rootMargin: "-20% 0px -70% 0px" });
-    ["why", "how", "next", "get"].forEach(function (id) { io.observe(document.getElementById(id)); });
+    ["why", "how", "next", "faq", "get"].forEach(function (id) { io.observe(document.getElementById(id)); });
   }
 
   /* ============================================================
@@ -150,57 +150,15 @@
   }
 
   /* ============================================================
-     LANGUAGES — English in the HTML, Spanish as a layer.
+     LANGUAGES — /labs/clio/ (en) and /es/labs/clio/ (es) are rendered
+     server-side; the ES/EN link just switches page and remembers it.
      ============================================================ */
-  var ES = {
-    skip:"Saltar al contenido", n1:"por qué clio", n2:"cómo funciona", n3:"qué viene", n4:"descargar", livel:"windows · linux · android",
-    eb:"01 / un lector con memoria", ebt:"leer · anotar · guardar",
-    h1a:"Todo lo que lees.",
-    lead:"Resalta lo que importa, escribe lo que te hizo pensar y encuéntralo meses después. Clio guarda tu biblioteca y tus notas en tu computador, en archivos que son tuyos.",
-    cta1:"descargar para windows, linux y android", cta2:"qué viene", noteb:"biblioteca local<br>sin nube", metar:"plugin de obsidian <em>en camino</em>", metal:"# clio reader v0.1.6 / windows · linux · android beta",
-    s1a:"02 — por qué clio", s1b:"lee una vez, guárdalo para siempre",
-    st1:"Marcas un gran pasaje hoy. Meses después, <em>sigue a un clic.</em>",
-    bk1:"no pierdes nada", bt1:"Cada nota sabe de dónde viene", bd1:"Resaltados y notas quedan atados a su pasaje exacto, así que siempre puedes volver a la página.",
-    bk2:"tuyo", bt2:"Sin cuenta. Sin nube.", bd2:"Tu biblioteca y todo lo que escribes viven en tu dispositivo, y funciona sin conexión.",
-    bk3:"portable", bt3:"Directo a Obsidian", bd3:"Indica tu bóveda y cada libro tendrá su propio archivo Markdown, al día mientras lees. Archivos planos que se abren en cualquier editor.",
-    bk4:"una biblioteca", bt4:"Lee lo que ya tienes", bd4:"Libros, papers, notas y cómics: EPUB, PDF, Markdown y CBZ en un solo lugar.",
-    ba1:"importar", ba2:"leer", ba3:"resaltar", ba4:"volver", ba5:"exportar",
-    s2a:"03 — cómo funciona", s2b:"sin registro, sin configurar",
-    st2:"Instálalo, agrega tus libros, empieza a leer. <em>Esa es toda la configuración.</em>",
-    l1:"Importar", l1d:"Agrega tus archivos EPUB, PDF, Markdown y CBZ.",
-    l2:"Leer", l2d:"Una página tranquila, sin nada en el medio. Los capítulos siguen solos y basta el teclado.",
-    l3:"Resaltar", l3d:"Marca un pasaje y escribe lo que te hizo pensar, o guarda una nota para todo el libro.",
-    l4:"Volver", l4d:"Busca en el libro o abre cualquier nota justo donde la dejaste.",
-    l5:"Exportar", l5d:"Tus notas como archivos Markdown, escritos en tu bóveda de Obsidian.",
-    hlc:"2 resaltados", nt:"notas", nt1:"Alicia quiere dibujos y conversaciones. Justo.", nt2:"Donde de verdad empieza la historia.",
-    cap1:"Boceto de la interfaz. Alicia en el país de las maravillas (1865) es de dominio público.", illus:"ejemplo",
-    cap2:"Una nota exportada a Markdown, escrita directo en tu bóveda de Obsidian. Un archivo plano que guardas para siempre.",
-    bn1:"hoy", bn2:"beta", bn3:"después",
-    s3a:"04 — qué hay y qué viene", s3b:"dicho sin rodeos",
-    t1n:"hoy", avail:"disponible", t1p:"El lector: tu biblioteca, resaltados y notas, búsqueda dentro del libro y tus notas escritas en tu bóveda de Obsidian.",
-    t2n:"después", soon:"en camino", t2s:"plugin", t2p:"Clio ya escribe tus notas en la bóveda. El plugin hará que cada nota abra su pasaje de vuelta en Clio.",
-    t3n:"beta", tryit:"pruébalo", t3p:"Lee, resalta y toma notas en tu teléfono, con las mismas funciones que en desktop. Una versión temprana que se instala como APK.",
-    rk:"una promesa", rt:"Venga lo que venga, tu biblioteca se queda en tus dispositivos, en archivos que son tuyos.",
-    s5a:"05 — descargar", s5b:"disponible hoy", b1:"Tu biblioteca.", b2:"Tus archivos.",
-    rdy:"instalador · .exe", deb:"debian · ubuntu · .deb", aimg:"cualquier distro · appimage", apk:"beta · .apk", dl:"descargar ↓", obp:"Plugin de Obsidian", obs:"en camino", next:"después",
-    src:"código fuente",
-    ft:"un lector que guarda lo que lees", lab:"un lab de jhosno",
-    _btn:"EN", _aria:"Switch to English"
-  };
-  var BASE = { text:{}, html:{} };
-  document.querySelectorAll("[data-i18n]").forEach(function (el) { var k = el.getAttribute("data-i18n"); if (!(k in BASE.text)) BASE.text[k] = el.textContent; });
-  document.querySelectorAll("[data-i18n-html]").forEach(function (el) { BASE.html[el.getAttribute("data-i18n-html")] = el.innerHTML; });
-  var LANG = "en", btn = document.getElementById("langBtn");
-  function apply(lang) {
-    LANG = lang; document.documentElement.setAttribute("lang", lang);
-    document.querySelectorAll("[data-i18n]").forEach(function (el) { var k = el.getAttribute("data-i18n"), v = lang === "es" ? ES[k] : BASE.text[k]; if (v != null) el.textContent = v; });
-    document.querySelectorAll("[data-i18n-html]").forEach(function (el) { var k = el.getAttribute("data-i18n-html"), v = lang === "es" ? ES[k] : BASE.html[k]; if (v != null) el.innerHTML = v; });
-    setWords(lang);
-    if (booted) remeasure();
-    btn.textContent = lang === "es" ? ES._btn : "ES";
-    btn.setAttribute("aria-label", lang === "es" ? ES._aria : "Cambiar a español");
-    try { localStorage.setItem("jh-lang", lang); } catch (e) {}
-  }
+  var LANG = document.documentElement.lang === "es" ? "es" : "en", btn = document.getElementById("langBtn");
+  var saved = null; try { saved = localStorage.getItem("jh-lang"); } catch (e) {}
+  if (saved && saved !== LANG && btn && saved === btn.getAttribute("data-lang") && !location.hash) { location.replace(btn.href); return; }
+  if (btn) btn.addEventListener("click", function () { try { localStorage.setItem("jh-lang", btn.getAttribute("data-lang")); } catch (e) {} });
+  setWords(LANG);
+
   /* marquee band: build once fonts are in, rebuild when the words change width */
   var booted = false;
   function remeasure() { if (window.JH.buildMarquees) { window.JH.buildMarquees(); ScrollTrigger.refresh(); } }
@@ -209,7 +167,4 @@
   else addEventListener("load", boot);
   var mrz; addEventListener("resize", function () { clearTimeout(mrz); mrz = setTimeout(function () { if (booted) remeasure(); }, 220); });
 
-  btn.addEventListener("click", function () { apply(LANG === "en" ? "es" : "en"); });
-  var saved = null; try { saved = localStorage.getItem("jh-lang"); } catch (e) {}
-  apply(saved || ((navigator.language || "en").slice(0, 2).toLowerCase() === "es" ? "es" : "en"));
 })();

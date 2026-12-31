@@ -1,0 +1,43 @@
+{%- comment -%}
+  JSON-LD de Clio Reader: SoftwareApplication + FAQPage, desde _data/clio.yml
+  (los mismos textos que la página). Lo incluye seo/schema/extra.html vía
+  page.schema_include; cada nodo empieza con su coma.
+{%- endcomment -%}
+{%- assign c = site.data.clio -%}{%- assign t = c[seo_lang] -%}
+{%- assign app_id = "/labs/clio/#app" | absolute_url -%}
+,{
+      "@type": "SoftwareApplication",
+      "@id": {{ app_id | jsonify }},
+      "name": "Clio Reader",
+      "alternateName": "Clio",
+      "url": {{ seo_url | jsonify }},
+      "description": {{ t.app_desc | jsonify }},
+      "applicationCategory": "ProductivityApplication",
+      "applicationSubCategory": "Ebook reader",
+      "operatingSystem": "Windows, Linux, Android",
+      "softwareVersion": {{ c.version | jsonify }},
+      "downloadUrl": {{ c.repo | append: "/releases/latest" | jsonify }},
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "fileFormat": ["application/epub+zip", "application/pdf", "text/markdown", "application/vnd.comicbook+zip"],
+      "featureList": {{ t.features | jsonify }},
+      "inLanguage": ["en", "es"],
+      "image": {{ seo_image | jsonify }},
+      "sameAs": [{{ c.repo | jsonify }}],
+      "author": { "@id": {{ seo_person_id | jsonify }} },
+      "creator": { "@id": {{ seo_person_id | jsonify }} },
+      "mainEntityOfPage": { "@id": {{ seo_page_id | jsonify }} }
+    }
+    ,{
+      "@type": "FAQPage",
+      "@id": {{ seo_url | append: "#faq" | jsonify }},
+      "inLanguage": {{ seo_lang | jsonify }},
+      "isPartOf": { "@id": {{ seo_page_id | jsonify }} },
+      "about": { "@id": {{ app_id | jsonify }} },
+      "mainEntity": [
+        {%- for f in t.faq %}
+        { "@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | jsonify }} } }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }

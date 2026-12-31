@@ -2,6 +2,12 @@
 <title>{{ seo_title | escape }}</title>
 <meta name="description" content="{{ seo_desc | escape }}" />
 <link rel="canonical" href="{{ seo_url }}" />
+{%- if page.alternates %}
+{%- for alt in page.alternates %}
+<link rel="alternate" hreflang="{{ alt[0] }}" href="{{ alt[1] | absolute_url }}" />
+{%- endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ page.alternates.en | absolute_url }}" />
+{%- endif %}
 {%- if page.noindex %}
 <meta name="robots" content="noindex, follow" />
 {%- else %}

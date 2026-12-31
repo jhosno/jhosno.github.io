@@ -14,6 +14,10 @@
     schema_type      tipo del nodo WebPage (WebPage, ProfilePage, CollectionPage…)
     schema_extra     hash YAML con un nodo JSON-LD extra; "$site" se reemplaza por site.url
     breadcrumbs      lista [{name, url}] para BreadcrumbList (si no se omite)
+    alternates       hash {en: url, es: url} → <link hreflang> (x-default = en)
+    image_width/_height  tamaño de una image propia (emite og:image:width/height)
+    last_modified_at fecha → WebPage.dateModified
+    schema_include   include con nodos JSON-LD extra (cada uno empieza con coma)
 {%- endcomment -%}
 {%- assign seo = site.data.seo -%}
 {%- if page.seo_title -%}
