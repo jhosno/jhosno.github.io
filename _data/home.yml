@@ -107,10 +107,10 @@ es:
   nav: { quien: quién, trabajo: trabajos, labs: labs, contacto: contacto }
   kicker: wordpress · laravel · diseño web
   place: bogotá · gmt−5
-  role: desarrollador full stack y diseñador web
+  role: desarrolladora full stack y diseñadora web
   garden: Un jardín de dioneas planas dibujadas en ASCII. Se mecen, y la grande muerde al bicho que se acerca.
   say: Leo lo que ya está antes de tocar nada. A veces es código roto que escribió otra persona. A veces es <em>un diseño web que todavía no existe.</em>
-  open: abierto a trabajar
+  open: abierta a trabajar
   open_note: white-label · remoto · respondo en menos de 24 h
   facts_label: "function() randomfacts array:"
   facts: [retro RPG, lee stack traces, tatuajes, resuelve puzzles, elgibitiquaplus, fan del tamagotchi, glitch]
@@ -120,7 +120,7 @@ es:
   feed: dale de comer
   about:
     title: Empiezo leyendo código que escribió alguien más, o una idea que todavía no tiene forma. Solo entonces decido <em>qué debería ser.</em>
-    text: Soy Jhosno Hernández, desarrollador full stack y diseñador web en Bogotá, Colombia. Desde 2018 construyo y reparo sitios en WordPress y trabajo en productos con Laravel. Trabajo en remoto y en modalidad white-label para agencias, estudios y equipos de producto, en español y en inglés.
+    text: Soy Jhosno Hernández, desarrolladora full stack y diseñadora web en Bogotá, Colombia. Desde 2018 construyo y reparo sitios en WordPress y trabajo en productos con Laravel. Trabajo en remoto y en modalidad white-label para agencias, estudios y equipos de producto, en español y en inglés.
     facts:
       - [wordpress, temas · plugins · WooCommerce]
       - [diseño, diseño web · UI]
@@ -129,7 +129,7 @@ es:
       - [método, leer · diagnosticar · refactorizar]
       - [idiomas, español · inglés C2]
       - [desde, "2018"]
-      - [estado, abierto a trabajar]
+      - [estado, abierta a trabajar]
   works:
     title: Trabajos
     sub: WordPress, diseño web y productos en Laravel, 2018 — 2026
